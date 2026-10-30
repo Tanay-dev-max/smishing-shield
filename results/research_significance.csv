@@ -1,0 +1,4 @@
+Compared,best_only_correct,other_only_correct,McNemar_p,significant_at_0.05
+Logistic Regression vs Naive Bayes,329,45,0.0,True
+Logistic Regression vs SVM (Linear),234,26,0.0,True
+Logistic Regression vs Random Forest,245,96,0.0,True

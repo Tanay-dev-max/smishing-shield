@@ -1,0 +1,5 @@
+System,F1,Precision,Recall,Brier
+text model only,0.9397,0.9129,0.9681,0.0359
+text + link evidence (noisy-OR fusion),0.9392,0.9119,0.9681,0.0363
+text + link + red-flag rules (deployed),0.9392,0.9119,0.9681,0.0362
+"fusion, SUSPICIOUS counted as flagged",0.8841,0.7951,0.9954,

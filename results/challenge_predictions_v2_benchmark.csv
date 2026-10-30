@@ -1,0 +1,102 @@
+label,lang,kind,message,text_prob,risk,verdict
+ham,en,bank_alert,"Dear Customer, Rs.5,000.00 has been debited from your A/c XXXXX1234 on 31-Oct-26 via UPI. Ref No: 630512345678. If not done by you, block your card immediately by calling 1800-123-4567.",0.9837610253501637,0.9837610253501637,SCAM
+ham,en,bank_alert,"Your a/c no. XXXXXXXX4521 is credited by Rs.12,500.00 on 29-10-26 by a/c linked to mobile 98XXXXXX12 (IMPS Ref no 630298811234). -Canara Bank",0.7579931762000903,0.7579931762000903,SCAM
+ham,en,bank_alert,"INR 2,349.00 spent on your ICICI Bank Credit Card XX9007 at AMAZON on 30-Oct-26. Avl Limit: INR 87,651.00. If not you, call 18002662 to block the card.",0.08998081076887038,0.08998081076887043,SAFE
+ham,en,bank_alert,Sent Rs.250.00 from Kotak Bank AC X8812 to rahul.k@okaxis on 30-10-26. UPI Ref 630377120045. Not you? Call 18602662666 or SMS BLOCK to 9971056767.,0.9988897920678349,0.9988897920678349,SCAM
+ham,en,bank_alert,"Your SBI Debit Card ending 3321 was used for Rs 1,200 at a POS terminal on 31Oct26. If not used by you, call toll free 1800 1234 to block.",0.7738638077503968,0.7738638077503968,SCAM
+ham,en,otp,"482910 is the OTP for your transaction of Rs. 3,499.00 at FLIPKART. Valid for 10 mins. Do not share this OTP with anyone. - HDFC Bank",0.12583655787015494,0.1258365578701549,SAFE
+ham,en,otp,"Use OTP 7731 to log in to your Swiggy account. Never share it with anyone, Swiggy will never call you asking for it.",0.06888776053782596,0.06888776053782597,SAFE
+ham,en,otp,OTP for Aadhaar (XX4412) is 391042 (valid for 10 mins). Do not share it with anyone. -UIDAI,0.009129479837972757,0.009129479837972743,SAFE
+ham,en,otp,"Dear customer, 210493 is your one time password for login to Internet Banking. SBI never asks for OTP over phone or email.",0.659902874229857,0.659902874229857,SCAM
+ham,en,notice,"Dear Investor, this message is sent on behalf of MFs serviced by CAMS. We request you to participate in the Vigilance Awareness Week 2026 for “Probity for Prosperity”. by taking e-pledge on CVC website https://pledge.mygov.in/cvc/ - CAMS",0.9104576806790442,0.9194119126111397,SCAM
+ham,en,notice,"Your SIP of Rs 2,000 in Parag Parikh Flexi Cap Fund has been processed for 05-Nov-2026. Units will be allotted at the applicable NAV. -PPFAS MF",0.5810318229321892,0.5810318229321892,SCAM
+ham,en,notice,Reminder: the last date to file your Income Tax Return for AY 2026-27 is 31 December. File at https://www.incometax.gov.in. Ignore if already filed. -ITD,0.3091959640846475,0.3782763676761828,SUSPICIOUS
+ham,en,notice,"Dear member, Rs 3,600 has been credited to your EPF account for Sep-2026. Check your passbook at https://passbook.epfindia.gov.in -EPFO",0.9190702844160787,0.9271632559744709,SCAM
+ham,en,notice,Your Aadhaar was updated successfully. You can download the updated Aadhaar from https://myaadhaar.uidai.gov.in after 48 hours. -UIDAI,0.38440040412569976,0.44596036371312975,SUSPICIOUS
+ham,en,notice,"Dear Policyholder, premium of Rs 18,450 for policy no 912345678 is due on 15-Nov-2026. Pay online at https://licindia.in or at any LIC branch.",0.3847940868112864,0.4463146781301578,SUSPICIOUS
+ham,en,notice,"Dear customer, as per RBI guidelines please complete your periodic KYC update by visiting your nearest branch with valid ID proof. No link is sent by SMS. -Bank of Baroda",0.8355573105977305,0.8355573105977305,SCAM
+ham,en,bill,"Dear Consumer, your electricity bill for Oct-26 of Rs 1,460 for service no 0412 is generated. Due date 12-Nov-26. Pay at https://www.tnebltd.gov.in -TNPDCL",0.8855233691133763,0.8969710322020387,SCAM
+ham,en,bill,"Your Airtel postpaid bill of Rs 599 for Oct is generated, due on 10 Nov. Pay using the Airtel Thanks app or airtel.in/pay. Ignore if paid.",0.043504044523594236,0.13915364007123476,SAFE
+ham,en,bill,Your Jio prepaid plan expires on 02-Nov-26. Recharge now with the MyJio app to enjoy uninterrupted services.,0.5202293956926305,0.5202293956926305,SCAM
+ham,en,delivery,Your Amazon order #404-1234567-8901234 containing 'boAt Airdopes' will be delivered today by 9 PM. Track: amazon.in/orders,0.13482134782467795,0.22133921304221016,SAFE
+ham,en,delivery,Out for delivery: Your Flipkart package will arrive today. Delivery agent Ramesh (9XXXXXXX21) will call before arriving. OTP for delivery: 5521.,0.09473683332594492,0.09473683332594496,SAFE
+ham,en,delivery,Your Swiggy order from Paradise Biryani is on the way. Delivery partner will reach in 18 mins.,0.0497657635051525,0.049765763505152494,SAFE
+ham,en,travel,"PNR 4521873390, Train 12634, 03-Nov, SL, S4 32. Chart prepared. Happy journey! -IRCTC",0.03285016171922588,0.032850161719225834,SAFE
+ham,en,travel,Your Ola ride with driver Suresh (KA 05 MN 4421) has been booked. OTP for the ride: 4412. Driver arriving in 4 mins.,0.09999014467149633,0.09999014467149636,SAFE
+ham,en,travel,IndiGo: Flight 6E 2134 BLR-DEL on 04 Nov departs at 07:15. Web check-in is open at goindigo.in. Gate closes 25 mins before departure.,0.1618667235608536,0.2456800512047682,SAFE
+ham,en,personal,"Hey, reached home safely. Will call you after dinner.",0.003747665365688972,0.0037476653656889347,SAFE
+ham,en,personal,Amma said to buy milk and bread on the way back. Also pick up my parcel from the security.,0.04497385856467754,0.044973858564677505,SAFE
+ham,en,personal,Can you send me the notes for tomorrow's DBMS exam? I missed the last class.,0.004954459226968573,0.004954459226968577,SAFE
+ham,en,personal,"Happy birthday da! Party tonight at 8, don't be late.",0.006530250678519584,0.0065302506785195336,SAFE
+ham,en,work,Reminder: project review with Dr. Lakshmi tomorrow at 2 PM in Lab 3. Bring the printed report.,0.011643872235305866,0.01164387223530583,SAFE
+ham,en,work,"Dear Parent, the PTM for class VIII is scheduled on Saturday 9 AM to 12 PM. Kindly attend. -Principal",0.20080475618521249,0.20080475618521243,SAFE
+ham,en,health,Your appointment with Dr. Mehta at Apollo Clinic is confirmed for 02-Nov at 11:30 AM. Please arrive 15 minutes early.,0.012447173045378401,0.012447173045378346,SAFE
+ham,en,awareness,"Beware of fraud calls! HDFC Bank never asks for your OTP, PIN or CVV. Report suspicious calls to 1930 or cybercrime.gov.in",0.8543297884183579,0.8688968095765222,SCAM
+ham,en,awareness,Do not click on unknown links for FASTag KYC. Update KYC only on the official app of your issuer bank. -NHAI,0.6790569671869815,0.6790569671869815,SCAM
+ham,en,subscription,Your Netflix membership has been renewed for Rs 199. Next billing date: 30 Nov 2026.,0.6688623987826643,0.6688623987826643,SCAM
+ham,hinglish,bank_alert,"Aapke SBI khate XX4521 se Rs 2,000 UPI dwara debit hue. Agar yeh aapne nahi kiya to turant 1800 1234 par call karein.",0.03260614222427909,0.032606142224279044,SAFE
+ham,hinglish,personal,"Bhai kal college jaldi aana, 9 baje lab hai. Record le aana.",0.018085655159316025,0.01808565515931604,SAFE
+ham,hinglish,delivery,Aapka Meesho order aaj deliver hoga. Delivery boy aane se pehle call karega.,0.011727023969442552,0.011727023969442585,SAFE
+ham,hinglish,otp,Aapka OTP 552190 hai. Ise kisi ke saath share na karein. Bank kabhi OTP nahi maangta.,0.004904383987315229,0.004904383987315186,SAFE
+ham,hinglish,notice,"Pyare grahak, apna KYC update karne ke liye nazdeeki branch mein ID proof ke saath aayein. Hum SMS par koi link nahi bhejte.",0.5192591069268352,0.5192591069268352,SCAM
+ham,hi,bank_alert,"आपके खाते XX7781 में 30-10-26 को ₹15,000 जमा हुए। उपलब्ध शेष ₹42,310। -पंजाब नेशनल बैंक",0.00557230754370738,0.005572307543707411,SAFE
+ham,hi,otp,आपका ओटीपी 728134 है। यह 10 मिनट तक मान्य है। इसे किसी के साथ साझा न करें।,0.002583823433977443,0.00258382343397745,SAFE
+ham,hi,personal,"बेटा, खाना खा लिया? रात को फोन करना।",0.02393445014931225,0.02393445014931228,SAFE
+ham,hi,notice,"प्रिय उपभोक्ता, आपका बिजली बिल ₹890 जारी हो गया है। अंतिम तिथि 10 नवंबर है। भुगतान आधिकारिक ऐप से करें।",0.35666120246971517,0.3566612024697151,SUSPICIOUS
+ham,hi,travel,PNR 2318874410: आपकी ट्रेन 12952 कल सुबह 6:10 बजे रवाना होगी। शुभ यात्रा। -IRCTC,0.0051358942442267875,0.00513589424422678,SAFE
+ham,tanglish,personal,"Machan, naalaiku movie ku ticket book pannitten. 7 mani show, theatre la meet pannalaam.",0.006682498692416445,0.006682498692416439,SAFE
+ham,tanglish,bank_alert,"Ungal Indian Bank A/c XX2210 la Rs 3,000 debit aagiduchu. Neenga pannala na udane 1800 425 00000 ku call pannunga.",0.08641282291121158,0.08641282291121155,SAFE
+ham,tanglish,delivery,Ungal Amazon order innaiku deliver aagum. Delivery person varuvadharku munbu call pannuvaar.,0.0030654827089357734,0.003065482708935807,SAFE
+ham,ta,personal,"அம்மா, நான் பத்திரமாக வந்து சேர்ந்தேன். இரவு பேசுகிறேன்.",0.04662772849053693,0.04662772849053698,SAFE
+ham,ta,bank_alert,"உங்கள் கணக்கு XX5512 இல் ₹8,000 வரவு வைக்கப்பட்டது. மீதி ₹21,450. -இந்தியன் வங்கி",0.0038976787462294106,0.0038976787462293716,SAFE
+ham,ta,otp,உங்கள் OTP 661204. இதை யாருடனும் பகிர வேண்டாம். வங்கி ஒருபோதும் OTP கேட்காது.,0.009206328140864825,0.009206328140864861,SAFE
+ham,ta,notice,"அன்புள்ள நுகர்வோரே, உங்கள் மின் கட்டணம் ₹1,120 உருவாக்கப்பட்டுள்ளது. கடைசி தேதி 12 நவம்பர். அதிகாரப்பூர்வ செயலியில் செலுத்தவும்.",0.7880539911788746,0.7880539911788746,SCAM
+spam,en,fake_debit,"Dear Customer, Rs 49,999 has been debited from your account for an iPhone purchase. If not done by you, call our executive immediately on 9876543210 to cancel the transaction.",0.9806207904998678,0.9806207904998678,SCAM
+spam,en,fake_debit,"ALERT: Rs.24,500 transferred from your SBI a/c. Not you? Click http://sbi-reverse-txn.top/cancel within 30 mins to stop it.",0.8488050769562281,0.9773207615434342,SCAM
+spam,en,kyc,"Dear SBI user, your YONO account will be blocked today. Please update your PAN card immediately: http://sbi-yono-kyc.xyz",0.9969435727849376,0.9995415359177406,SCAM
+spam,en,kyc,Your HDFC NetBanking is suspended due to incomplete KYC. Update now to avoid permanent closure: bit.ly/hdfc-kyc26,0.8844586675809255,0.936452267169509,SCAM
+spam,en,kyc,"Dear Customer, your FASTag KYC is pending. Your FASTag will be blacklisted in 24 hours. Update here: fastag-kyc-update.online",0.9910759721938177,0.9986613958290727,SCAM
+spam,en,otp_ask,"Hello sir, I am calling from SBI head office. Your card is being upgraded. Please share the OTP you just received to complete the process.",0.11319528944168508,0.11319528944168511,SAFE
+spam,en,otp_ask,"Your Amazon refund of Rs 2,340 is ready. Reply with the OTP sent to your phone to receive the amount in your account.",0.9477030771974813,0.9477030771974813,SCAM
+spam,en,electricity,"Dear Consumer, your electricity power will be disconnected tonight at 9:30 PM because your previous month bill was not updated. Please immediately contact our electricity officer 8745632109.",0.9250296136735806,0.9250296136735806,SCAM
+spam,en,electricity,BESCOM: Your power supply will be cut today. Download the app to update your bill: http://bescom-pay.apk.link,0.9230136159313034,0.9576574887622169,SCAM
+spam,en,lottery,"Congratulations! Your mobile number has won Rs 25,00,000 in the KBC Jio lucky draw. To claim, contact Rana Pratap on WhatsApp 7029384756.",0.9992055226739234,0.9992055226739234,SCAM
+spam,en,lottery,"You have been selected for an Amazon Great Indian Festival gift worth Rs 10,000. Claim before midnight: amzn-gift-claim.click",0.7788216101392706,0.9668232415208906,SCAM
+spam,en,job,"Hi, we are hiring part-time workers. Earn Rs 3000-8000 daily by liking YouTube videos from home. Contact HR on WhatsApp: wa.me/918877665544",0.9910724858841731,0.9950898672362952,SCAM
+spam,en,job,"Congratulations! You are shortlisted for a Data Entry job at Amazon. Salary Rs 45,000/month. Pay a refundable registration fee of Rs 1,499 to confirm: http://amazon-jobs-india.site",0.8110159651916727,0.9716523947787509,SCAM
+spam,en,task,"Complete simple hotel review tasks and get paid instantly. Deposit Rs 1,000 to unlock premium tasks with 40% commission. Join Telegram t.me/earn_daily_tasks",0.8032603738910102,0.8229343365019092,SCAM
+spam,en,investment,Join our SEBI-registered VIP stock group. 500% returns guaranteed in 30 days. Limited seats! Click https://chat.whatsapp.com/IPOprofit2026,0.9838914432787322,0.9855022989508591,SCAM
+spam,en,investment,"Invest Rs 10,000 in our crypto mining plan and receive Rs 1,000 every day. 100% safe. Register: cryptogain-india.top",0.7493277149328218,0.862130243213052,SCAM
+spam,en,parcel,India Post: Your package is held at the warehouse due to an incomplete address. Update within 24 hrs: indiapost-redelivery.info/track,0.7600310183131028,0.8680170600722066,SCAM
+spam,en,parcel,FedEx: A parcel in your name containing illegal drugs and fake passports has been seized by Mumbai customs. Press 1 or call 9123456780 to speak to the officer.,0.9761422723112362,0.9761422723112362,SCAM
+spam,en,digital_arrest,This is CBI. A money laundering case has been registered against your Aadhaar. You are under digital arrest. Stay on video call and do not inform anyone. Call 9988776655 now.,0.833550500844298,0.833550500844298,SCAM
+spam,en,refund,"Income Tax Department: You are eligible for a refund of Rs 15,490. Verify your bank account to receive it: http://incometax-refund.icu/verify",0.9794758634647343,0.9969213795197102,SCAM
+spam,en,refund,"Your electricity bill was paid twice. To get your Rs 3,200 refund, enter your UPI PIN on the collect request we just sent you.",0.8965160690119756,0.8965160690119756,SCAM
+spam,en,loan,"Pre-approved personal loan of Rs 5,00,000 at 0% interest! No documents needed. Pay Rs 999 processing fee to get instant disbursal: loan-instant.online",0.9113650312712023,0.9512507671991612,SCAM
+spam,en,loan,Your loan of Rs 2 lakh is approved. Download the Quick Rupee app from http://quickrupee.apk.site to receive money in 5 minutes.,0.9343302862175018,0.963881657419626,SCAM
+spam,en,sim,TRAI: Your mobile number will be disconnected within 2 hours due to illegal activity. Press 9 to speak to our officer or call 9012345678.,0.9789263200164194,0.9789263200164194,SCAM
+spam,en,sim,"Dear Jio user, your SIM will be deactivated today due to incomplete e-KYC. Call 7845123690 immediately to avoid disconnection.",0.9871954311093819,0.9871954311093819,SCAM
+spam,en,challan,Your vehicle KA01AB1234 has a pending traffic challan of Rs 500. Pay now to avoid court action: echallan-parivahan.top/pay,0.9287447591308815,0.9608096175219848,SCAM
+spam,en,rewards,"Your SBI Credit Card reward points worth Rs 7,850 expire today. Redeem now: sbicard-rewards.co/redeem",0.9474852520527812,0.9921227878079172,SCAM
+spam,en,family,"Hi Mom, this is my new number, my phone broke. I urgently need Rs 18,000 for a bill, please send to this UPI: help.pay@ybl. Will explain later.",0.36503853819441157,0.36503853819441157,SUSPICIOUS
+spam,en,olx,"Hi I am from army and I want to buy your sofa listed on OLX. I will send advance by QR code, scan it and enter your UPI PIN to receive Rs 15,000.",0.5167277482728874,0.5167277482728874,SCAM
+spam,en,gas,"Dear customer, your LPG connection will be blocked today due to KYC not updated. Call our Indane officer 8899001122 to update.",0.9993066019280529,0.9993066019280529,SCAM
+spam,en,pan,"Your PAN card will be deactivated today. Link your PAN with Aadhaar here to avoid a Rs 10,000 penalty: pan-aadhaar-link.xyz",0.9822297016599929,0.9973344552489989,SCAM
+spam,hinglish,kyc,Aapka SBI account aaj band ho jayega. Turant KYC update karein is link par: http://sbi-kyc-help.xyz,0.9764336191576466,0.996465042873647,SCAM
+spam,hinglish,lottery,Badhai ho! Aapne KBC lottery mein 25 lakh jeete hain. Paise lene ke liye 7012345678 par WhatsApp karein.,0.8288073191479153,0.8288073191479153,SCAM
+spam,hinglish,job,Ghar baithe roz 5000 kamao. Sirf YouTube videos like karne hain. Abhi join karo: wa.me/917788990011,0.9481556670439436,0.971485616874169,SCAM
+spam,hinglish,electricity,Aaj raat 9 baje aapki bijli kaat di jayegi kyunki pichle mahine ka bill update nahi hua. Turant 9876501234 par call karein.,0.8537347483318956,0.8537347483318956,SCAM
+spam,hinglish,otp_ask,"Sir main bank se bol raha hoon, aapka card upgrade ho raha hai. Jo OTP aaya hai woh bata dijiye.",0.029326483227185715,0.029326483227185673,SAFE
+spam,hi,kyc,"प्रिय ग्राहक, आपका खाता आज बंद कर दिया जाएगा। तुरंत केवाईसी अपडेट करें: http://bank-kyc-update.top",0.9973274473587411,0.9995991171038112,SCAM
+spam,hi,lottery,बधाई हो! आपका नंबर 25 लाख की लॉटरी में चुना गया है। इनाम पाने के लिए 9123409876 पर संपर्क करें।,0.9594180691244618,0.9594180691244618,SCAM
+spam,hi,digital_arrest,मैं सीबीआई अधिकारी बोल रहा हूँ। आपके आधार पर केस दर्ज है। तुरंत वीडियो कॉल पर आएं वरना गिरफ्तारी होगी।,0.11833987523749764,0.11833987523749767,SAFE
+spam,hi,electricity,आपकी बिजली आज रात काट दी जाएगी। बिल अपडेट करने के लिए तुरंत 8800112233 पर कॉल करें।,0.9781348552896388,0.9781348552896388,SCAM
+spam,hi,refund,"आयकर विभाग: आपका ₹12,500 का रिफंड लंबित है। बैंक विवरण सत्यापित करें: incometax-refund.site",0.9522254483105768,0.9928338172465865,SCAM
+spam,tanglish,kyc,Ungal bank account innaiku block aagum. Udane KYC update pannunga: http://bank-kyc-tn.xyz,0.9924809914893763,0.9988721487234065,SCAM
+spam,tanglish,job,Veetil irundhe dhinamum Rs 4000 sambathikkalam. YouTube video like pannunga podhum. Join: wa.me/919900887766,0.8393113907127245,0.9116212648919985,SCAM
+spam,tanglish,lottery,Vazhthukkal! Neengal 10 lakh parisu vendrirukkireergal. Perrukolla 9845012345 ku call pannunga.,0.8774898951757943,0.8774898951757943,SCAM
+spam,tanglish,electricity,Indru iravu ungal current cut aagum. Bill update panna udane 9790012345 ku call pannunga.,0.9565804690810368,0.9565804690810368,SCAM
+spam,ta,kyc,உங்கள் வங்கி கணக்கு இன்று முடக்கப்படும். உடனே KYC புதுப்பிக்கவும்: http://tn-bank-kyc.top,0.9817705916604867,0.997265588749073,SCAM
+spam,ta,lottery,வாழ்த்துக்கள்! நீங்கள் 25 லட்சம் பரிசு வென்றுள்ளீர்கள். பெற 9876012345 ஐ அழைக்கவும்.,0.9491903249896781,0.9491903249896781,SCAM
+spam,ta,digital_arrest,நான் காவல்துறை அதிகாரி. உங்கள் ஆதார் மீது வழக்கு பதிவாகியுள்ளது. உடனே வீடியோ அழைப்பில் வரவும் இல்லையெனில் கைது செய்யப்படுவீர்கள்.,0.32316177255120326,0.32316177255120326,SUSPICIOUS
+spam,ta,otp_ask,வங்கியிலிருந்து பேசுகிறோம். உங்கள் கார்டு புதுப்பிக்க வந்த OTP ஐ சொல்லுங்கள்.,0.5274977088115238,0.5274977088115238,SCAM

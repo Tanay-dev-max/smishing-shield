@@ -1,0 +1,5 @@
+Test,System,flagged_SCAM_%,flagged_SCAM_or_SUSPICIOUS_%,n
+genuine text + MALICIOUS link,text model only,20.18,33.7,1739
+genuine text + MALICIOUS link,fusion (text + link),83.67,100.0,1739
+genuine text + LEGITIMATE link,text model only,0.0,0.35,1739
+genuine text + LEGITIMATE link,fusion (text + link),0.0,0.52,1739

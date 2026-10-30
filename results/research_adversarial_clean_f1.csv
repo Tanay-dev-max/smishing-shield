@@ -1,0 +1,5 @@
+Defence,Clean_test_F1
+no defence,0.9416
+normaliser,0.9397
+adversarial training,0.9197
+normaliser + adv. training,0.9417

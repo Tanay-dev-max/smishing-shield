@@ -1,0 +1,21 @@
+Model,lang,Accuracy,Precision,Recall,F1,n_test
+Naive Bayes,en,0.9218,0.9734,0.6267,0.7625,1457
+Naive Bayes,hinglish,0.9123,0.799,1.0,0.8883,456
+Naive Bayes,hi,0.6649,0.5059,1.0,0.6719,376
+Naive Bayes,tanglish,0.9241,0.8834,0.9114,0.8972,435
+Naive Bayes,ta,0.8,0.6406,1.0,0.7809,390
+Logistic Regression,en,0.9801,0.9369,0.9658,0.9511,1457
+Logistic Regression,hinglish,0.9956,0.9937,0.9937,0.9937,456
+Logistic Regression,hi,0.8723,0.824,0.7984,0.811,376
+Logistic Regression,tanglish,1.0,1.0,1.0,1.0,435
+Logistic Regression,ta,0.9333,0.8424,1.0,0.9145,390
+SVM (Linear),en,0.9719,0.891,0.9795,0.9331,1457
+SVM (Linear),hinglish,0.9912,0.9755,1.0,0.9876,456
+SVM (Linear),hi,0.7872,0.6172,1.0,0.7633,376
+SVM (Linear),tanglish,0.8414,0.696,1.0,0.8208,435
+SVM (Linear),ta,0.7308,0.5697,1.0,0.7258,390
+Random Forest,en,0.9231,0.9737,0.6336,0.7676,1457
+Random Forest,hinglish,0.8662,0.9298,0.6667,0.7766,456
+Random Forest,hi,0.867,0.9647,0.6357,0.7664,376
+Random Forest,tanglish,0.8621,0.9712,0.6392,0.771,435
+Random Forest,ta,0.941,0.8625,0.9928,0.9231,390

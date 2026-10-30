@@ -1,0 +1,43 @@
+{
+  "model_explained": "Logistic Regression",
+  "n_messages": 40,
+  "mean_top5_agreement_jaccard": 0.723,
+  "lime_mean_time_s": 0.297,
+  "shap_mean_time_s": 0.326,
+  "lime_mean_prob_drop_top3": 0.361,
+  "shap_mean_prob_drop_top3": 0.298,
+  "by_language": {
+    "en": {
+      "n": 13,
+      "jaccard_top5": 0.62,
+      "lime_drop_top3": 0.293,
+      "shap_drop_top3": 0.227
+    },
+    "hi": {
+      "n": 4,
+      "jaccard_top5": 0.527,
+      "lime_drop_top3": 0.149,
+      "shap_drop_top3": 0.142
+    },
+    "hinglish": {
+      "n": 8,
+      "jaccard_top5": 0.804,
+      "lime_drop_top3": 0.424,
+      "shap_drop_top3": 0.369
+    },
+    "ta": {
+      "n": 8,
+      "jaccard_top5": 0.875,
+      "lime_drop_top3": 0.41,
+      "shap_drop_top3": 0.376
+    },
+    "tanglish": {
+      "n": 7,
+      "jaccard_top5": 0.762,
+      "lime_drop_top3": 0.478,
+      "shap_drop_top3": 0.348
+    }
+  },
+  "more_faithful_method": "LIME",
+  "faster_method": "LIME"
+}

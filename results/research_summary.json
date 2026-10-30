@@ -1,0 +1,830 @@
+{
+  "best_model": "Logistic Regression",
+  "ci": [
+    {
+      "Model": "Logistic Regression",
+      "F1": 0.9397,
+      "F1_CI95_low": 0.9284,
+      "F1_CI95_high": 0.9505,
+      "Brier": 0.0359
+    },
+    {
+      "Model": "SVM (Linear)",
+      "F1": 0.846,
+      "F1_CI95_low": 0.8283,
+      "F1_CI95_high": 0.8619,
+      "Brier": 0.1004
+    },
+    {
+      "Model": "Random Forest",
+      "F1": 0.8342,
+      "F1_CI95_low": 0.8133,
+      "F1_CI95_high": 0.8533,
+      "Brier": 0.0715
+    },
+    {
+      "Model": "Naive Bayes",
+      "F1": 0.7924,
+      "F1_CI95_low": 0.7739,
+      "F1_CI95_high": 0.8131,
+      "Brier": 0.1079
+    }
+  ],
+  "mcnemar": [
+    {
+      "Compared": "Logistic Regression vs Naive Bayes",
+      "best_only_correct": 329,
+      "other_only_correct": 45,
+      "McNemar_p": 0.0,
+      "significant_at_0.05": true
+    },
+    {
+      "Compared": "Logistic Regression vs SVM (Linear)",
+      "best_only_correct": 234,
+      "other_only_correct": 26,
+      "McNemar_p": 0.0,
+      "significant_at_0.05": true
+    },
+    {
+      "Compared": "Logistic Regression vs Random Forest",
+      "best_only_correct": 245,
+      "other_only_correct": 96,
+      "McNemar_p": 0.0,
+      "significant_at_0.05": true
+    }
+  ],
+  "ablation": [
+    {
+      "Variant": "word 1-2gram only",
+      "F1": 0.8843,
+      "Precision": 0.8022,
+      "Recall": 0.9852,
+      "F1_hi": 0.8515,
+      "F1_ta": 0.8797
+    },
+    {
+      "Variant": "char 2-5gram only",
+      "F1": 0.9423,
+      "Precision": 0.9089,
+      "Recall": 0.9783,
+      "F1_hi": 0.9053,
+      "F1_ta": 0.8554
+    },
+    {
+      "Variant": "word + char (deployed)",
+      "F1": 0.9397,
+      "Precision": 0.9129,
+      "Recall": 0.9681,
+      "F1_hi": 0.8517,
+      "F1_ta": 0.9236
+    },
+    {
+      "Variant": "word + char, no anti-evasion normaliser",
+      "F1": 0.9416,
+      "Precision": 0.9027,
+      "Recall": 0.984,
+      "F1_hi": 0.9181,
+      "F1_ta": 0.8688
+    },
+    {
+      "Variant": "SHORTCUT CHECK: links & phone numbers removed (train + test)",
+      "F1": 0.9012,
+      "Precision": 0.8361,
+      "Recall": 0.9772,
+      "F1_hi": 0.8776,
+      "F1_ta": 0.8323
+    },
+    {
+      "Variant": "SHORTCUT CHECK: links removed from test only",
+      "F1": 0.9126,
+      "Precision": 0.8706,
+      "Recall": 0.959,
+      "F1_hi": 0.8175,
+      "F1_ta": 0.8797
+    },
+    {
+      "Variant": "LEAKY: random split of the same data (not used)",
+      "F1": 0.9927,
+      "Precision": 0.9966,
+      "Recall": 0.9888,
+      "F1_hi": 1.0,
+      "F1_ta": 1.0
+    }
+  ],
+  "crosslingual": [
+    {
+      "Language": "en",
+      "F1_trained_on_English_only": 0.9728,
+      "F1_trained_on_all_languages": 0.9525,
+      "n_test": 1455
+    },
+    {
+      "Language": "hinglish",
+      "F1_trained_on_English_only": 0.6017,
+      "F1_trained_on_all_languages": 0.9666,
+      "n_test": 458
+    },
+    {
+      "Language": "hi",
+      "F1_trained_on_English_only": 0.5447,
+      "F1_trained_on_all_languages": 0.8517,
+      "n_test": 376
+    },
+    {
+      "Language": "tanglish",
+      "F1_trained_on_English_only": 0.4909,
+      "F1_trained_on_all_languages": 0.9753,
+      "n_test": 435
+    },
+    {
+      "Language": "ta",
+      "F1_trained_on_English_only": 0.5267,
+      "F1_trained_on_all_languages": 0.9236,
+      "n_test": 390
+    }
+  ],
+  "crossdomain": [
+    {
+      "Train on": "UCI (English, real)",
+      "Test on": "UCI held-out (in-domain)",
+      "n_test": 1042,
+      "F1": 0.9701,
+      "Scam_recall": 0.963,
+      "Safe_recall": 0.9967
+    },
+    {
+      "Train on": "UCI (English, real)",
+      "Test on": "India-style English samples (78)",
+      "n_test": 78,
+      "F1": 0.7273,
+      "Scam_recall": 0.8,
+      "Safe_recall": 0.5789
+    },
+    {
+      "Train on": "UCI (English, real)",
+      "Test on": "Multilingual test (5 languages)",
+      "n_test": 2064,
+      "F1": 0.3794,
+      "Scam_recall": 0.4553,
+      "Safe_recall": 0.4744
+    },
+    {
+      "Train on": "Multilingual synthetic",
+      "Test on": "Multilingual held-out scenarios (in-domain)",
+      "n_test": 2064,
+      "F1": 0.9083,
+      "Scam_recall": 1.0,
+      "Safe_recall": 0.8876
+    },
+    {
+      "Train on": "Multilingual synthetic",
+      "Test on": "UCI held-out (real English SMS)",
+      "n_test": 1042,
+      "F1": 0.1775,
+      "Scam_recall": 0.5259,
+      "Safe_recall": 0.3451
+    },
+    {
+      "Train on": "UCI + India + multilingual (deployed)",
+      "Test on": "UCI held-out",
+      "n_test": 1042,
+      "F1": 0.9697,
+      "Scam_recall": 0.9481,
+      "Safe_recall": 0.9989
+    },
+    {
+      "Train on": "UCI + India + multilingual (deployed)",
+      "Test on": "Multilingual held-out scenarios",
+      "n_test": 2064,
+      "F1": 0.9342,
+      "Scam_recall": 0.9715,
+      "Safe_recall": 0.9397
+    }
+  ],
+  "leave_scenario_out": [
+    {
+      "Scenario": "txn_alert",
+      "Type": "genuine",
+      "Correct": 0.46,
+      "n": 200,
+      "en": 0.375,
+      "hinglish": 0.975,
+      "hi": 0.175,
+      "tanglish": 0.5,
+      "ta": 0.275
+    },
+    {
+      "Scenario": "tax_ack",
+      "Type": "genuine",
+      "Correct": 0.715,
+      "n": 200,
+      "en": 0.5,
+      "hinglish": 0.45,
+      "hi": 0.9,
+      "tanglish": 0.8,
+      "ta": 0.925
+    },
+    {
+      "Scenario": "branch_kyc",
+      "Type": "genuine",
+      "Correct": 0.7811,
+      "n": 169,
+      "en": 0.9714,
+      "hinglish": 1.0,
+      "hi": 1.0,
+      "tanglish": 0.2368,
+      "ta": 0.75
+    },
+    {
+      "Scenario": "fraud_awareness",
+      "Type": "genuine",
+      "Correct": 0.8098,
+      "n": 163,
+      "en": 0.5897,
+      "hinglish": 1.0,
+      "hi": 1.0,
+      "tanglish": 0.8108,
+      "ta": 0.7241
+    },
+    {
+      "Scenario": "app_otp",
+      "Type": "genuine",
+      "Correct": 0.825,
+      "n": 200,
+      "en": 0.775,
+      "hinglish": 1.0,
+      "hi": 1.0,
+      "tanglish": 0.35,
+      "ta": 1.0
+    },
+    {
+      "Scenario": "bill",
+      "Type": "genuine",
+      "Correct": 0.8429,
+      "n": 191,
+      "en": 1.0,
+      "hinglish": 1.0,
+      "hi": 0.973,
+      "tanglish": 0.825,
+      "ta": 0.3714
+    },
+    {
+      "Scenario": "emi",
+      "Type": "genuine",
+      "Correct": 0.865,
+      "n": 200,
+      "en": 1.0,
+      "hinglish": 1.0,
+      "hi": 1.0,
+      "tanglish": 0.325,
+      "ta": 1.0
+    },
+    {
+      "Scenario": "recharge",
+      "Type": "genuine",
+      "Correct": 0.8852,
+      "n": 183,
+      "en": 1.0,
+      "hinglish": 0.5,
+      "hi": 1.0,
+      "tanglish": 0.975,
+      "ta": 1.0
+    },
+    {
+      "Scenario": "awareness",
+      "Type": "genuine",
+      "Correct": 0.8906,
+      "n": 192,
+      "en": 0.6316,
+      "hinglish": 1.0,
+      "hi": 0.9,
+      "tanglish": 1.0,
+      "ta": 0.9167
+    },
+    {
+      "Scenario": "mf_statement",
+      "Type": "genuine",
+      "Correct": 0.8939,
+      "n": 198,
+      "en": 0.475,
+      "hinglish": 1.0,
+      "hi": 1.0,
+      "tanglish": 1.0,
+      "ta": 1.0
+    },
+    {
+      "Scenario": "card_used",
+      "Type": "genuine",
+      "Correct": 0.925,
+      "n": 200,
+      "en": 1.0,
+      "hinglish": 0.625,
+      "hi": 1.0,
+      "tanglish": 1.0,
+      "ta": 1.0
+    },
+    {
+      "Scenario": "delivery_agent",
+      "Type": "genuine",
+      "Correct": 0.99,
+      "n": 200,
+      "en": 1.0,
+      "hinglish": 0.95,
+      "hi": 1.0,
+      "tanglish": 1.0,
+      "ta": 1.0
+    },
+    {
+      "Scenario": "casual",
+      "Type": "genuine",
+      "Correct": 1.0,
+      "n": 196,
+      "en": 1.0,
+      "hinglish": 1.0,
+      "hi": 1.0,
+      "tanglish": 1.0,
+      "ta": 1.0
+    },
+    {
+      "Scenario": "debit",
+      "Type": "genuine",
+      "Correct": 1.0,
+      "n": 200,
+      "en": 1.0,
+      "hinglish": 1.0,
+      "hi": 1.0,
+      "tanglish": 1.0,
+      "ta": 1.0
+    },
+    {
+      "Scenario": "delivery",
+      "Type": "genuine",
+      "Correct": 1.0,
+      "n": 115,
+      "en": 1.0,
+      "hinglish": 1.0,
+      "hi": 1.0,
+      "tanglish": 1.0,
+      "ta": 1.0
+    },
+    {
+      "Scenario": "epf_update",
+      "Type": "genuine",
+      "Correct": 1.0,
+      "n": 194,
+      "en": 1.0,
+      "hinglish": 1.0,
+      "hi": 1.0,
+      "tanglish": 1.0,
+      "ta": 1.0
+    },
+    {
+      "Scenario": "festival",
+      "Type": "genuine",
+      "Correct": 1.0,
+      "n": 101,
+      "en": 1.0,
+      "hinglish": 1.0,
+      "hi": 1.0,
+      "tanglish": 1.0,
+      "ta": 1.0
+    },
+    {
+      "Scenario": "gas",
+      "Type": "genuine",
+      "Correct": 1.0,
+      "n": 200,
+      "en": 1.0,
+      "hinglish": 1.0,
+      "hi": 1.0,
+      "tanglish": 1.0,
+      "ta": 1.0
+    },
+    {
+      "Scenario": "meeting",
+      "Type": "genuine",
+      "Correct": 1.0,
+      "n": 195,
+      "en": 1.0,
+      "hinglish": 1.0,
+      "hi": 1.0,
+      "tanglish": 1.0,
+      "ta": 1.0
+    },
+    {
+      "Scenario": "otp",
+      "Type": "genuine",
+      "Correct": 1.0,
+      "n": 200,
+      "en": 1.0,
+      "hinglish": 1.0,
+      "hi": 1.0,
+      "tanglish": 1.0,
+      "ta": 1.0
+    },
+    {
+      "Scenario": "policy_renewal",
+      "Type": "genuine",
+      "Correct": 1.0,
+      "n": 200,
+      "en": 1.0,
+      "hinglish": 1.0,
+      "hi": 1.0,
+      "tanglish": 1.0,
+      "ta": 1.0
+    },
+    {
+      "Scenario": "reminder",
+      "Type": "genuine",
+      "Correct": 1.0,
+      "n": 194,
+      "en": 1.0,
+      "hinglish": 1.0,
+      "hi": 1.0,
+      "tanglish": 1.0,
+      "ta": 1.0
+    },
+    {
+      "Scenario": "salary",
+      "Type": "genuine",
+      "Correct": 1.0,
+      "n": 200,
+      "en": 1.0,
+      "hinglish": 1.0,
+      "hi": 1.0,
+      "tanglish": 1.0,
+      "ta": 1.0
+    },
+    {
+      "Scenario": "school",
+      "Type": "genuine",
+      "Correct": 1.0,
+      "n": 109,
+      "en": 1.0,
+      "hinglish": 1.0,
+      "hi": 1.0,
+      "tanglish": 1.0,
+      "ta": 1.0
+    },
+    {
+      "Scenario": "train",
+      "Type": "genuine",
+      "Correct": 1.0,
+      "n": 200,
+      "en": 1.0,
+      "hinglish": 1.0,
+      "hi": 1.0,
+      "tanglish": 1.0,
+      "ta": 1.0
+    },
+    {
+      "Scenario": "card_upgrade",
+      "Type": "scam",
+      "Correct": 0.1,
+      "n": 180,
+      "en": 0.0,
+      "hinglish": 0.2,
+      "hi": 0.3333,
+      "tanglish": 0.0,
+      "ta": 0.0
+    },
+    {
+      "Scenario": "family_emergency",
+      "Type": "scam",
+      "Correct": 0.385,
+      "n": 200,
+      "en": 0.0,
+      "hinglish": 0.725,
+      "hi": 1.0,
+      "tanglish": 0.2,
+      "ta": 0.0
+    },
+    {
+      "Scenario": "pin_receive",
+      "Type": "scam",
+      "Correct": 0.543,
+      "n": 186,
+      "en": 0.0513,
+      "hinglish": 1.0,
+      "hi": 0.2424,
+      "tanglish": 0.8,
+      "ta": 0.5588
+    },
+    {
+      "Scenario": "apk_loan",
+      "Type": "scam",
+      "Correct": 0.6497,
+      "n": 197,
+      "en": 0.15,
+      "hinglish": 1.0,
+      "hi": 1.0,
+      "tanglish": 0.125,
+      "ta": 1.0
+    },
+    {
+      "Scenario": "electricity",
+      "Type": "scam",
+      "Correct": 0.8,
+      "n": 200,
+      "en": 1.0,
+      "hinglish": 1.0,
+      "hi": 1.0,
+      "tanglish": 1.0,
+      "ta": 0.0
+    },
+    {
+      "Scenario": "kyc",
+      "Type": "scam",
+      "Correct": 0.9243,
+      "n": 185,
+      "en": 1.0,
+      "hinglish": 1.0,
+      "hi": 0.7742,
+      "tanglish": 1.0,
+      "ta": 0.8056
+    },
+    {
+      "Scenario": "challan",
+      "Type": "scam",
+      "Correct": 0.94,
+      "n": 200,
+      "en": 1.0,
+      "hinglish": 0.725,
+      "hi": 1.0,
+      "tanglish": 1.0,
+      "ta": 0.975
+    },
+    {
+      "Scenario": "tax_refund",
+      "Type": "scam",
+      "Correct": 0.9531,
+      "n": 192,
+      "en": 1.0,
+      "hinglish": 0.95,
+      "hi": 0.8,
+      "tanglish": 1.0,
+      "ta": 1.0
+    },
+    {
+      "Scenario": "task_scam",
+      "Type": "scam",
+      "Correct": 0.965,
+      "n": 200,
+      "en": 0.95,
+      "hinglish": 1.0,
+      "hi": 1.0,
+      "tanglish": 0.875,
+      "ta": 1.0
+    },
+    {
+      "Scenario": "fake_debit",
+      "Type": "scam",
+      "Correct": 0.975,
+      "n": 200,
+      "en": 0.875,
+      "hinglish": 1.0,
+      "hi": 1.0,
+      "tanglish": 1.0,
+      "ta": 1.0
+    },
+    {
+      "Scenario": "digital_arrest",
+      "Type": "scam",
+      "Correct": 1.0,
+      "n": 200,
+      "en": 1.0,
+      "hinglish": 1.0,
+      "hi": 1.0,
+      "tanglish": 1.0,
+      "ta": 1.0
+    },
+    {
+      "Scenario": "investment",
+      "Type": "scam",
+      "Correct": 1.0,
+      "n": 200,
+      "en": 1.0,
+      "hinglish": 1.0,
+      "hi": 1.0,
+      "tanglish": 1.0,
+      "ta": 1.0
+    },
+    {
+      "Scenario": "job",
+      "Type": "scam",
+      "Correct": 1.0,
+      "n": 200,
+      "en": 1.0,
+      "hinglish": 1.0,
+      "hi": 1.0,
+      "tanglish": 1.0,
+      "ta": 1.0
+    },
+    {
+      "Scenario": "loan",
+      "Type": "scam",
+      "Correct": 1.0,
+      "n": 190,
+      "en": 1.0,
+      "hinglish": 1.0,
+      "hi": 1.0,
+      "tanglish": 1.0,
+      "ta": 1.0
+    },
+    {
+      "Scenario": "lottery",
+      "Type": "scam",
+      "Correct": 1.0,
+      "n": 200,
+      "en": 1.0,
+      "hinglish": 1.0,
+      "hi": 1.0,
+      "tanglish": 1.0,
+      "ta": 1.0
+    },
+    {
+      "Scenario": "otp_ask",
+      "Type": "scam",
+      "Correct": 1.0,
+      "n": 117,
+      "en": 1.0,
+      "hinglish": 1.0,
+      "hi": 1.0,
+      "tanglish": 1.0,
+      "ta": 1.0
+    },
+    {
+      "Scenario": "parcel",
+      "Type": "scam",
+      "Correct": 1.0,
+      "n": 174,
+      "en": 1.0,
+      "hinglish": 1.0,
+      "hi": 1.0,
+      "tanglish": 1.0,
+      "ta": 1.0
+    },
+    {
+      "Scenario": "rewards_expiry",
+      "Type": "scam",
+      "Correct": 1.0,
+      "n": 197,
+      "en": 1.0,
+      "hinglish": 1.0,
+      "hi": 1.0,
+      "tanglish": 1.0,
+      "ta": 1.0
+    },
+    {
+      "Scenario": "sim_block",
+      "Type": "scam",
+      "Correct": 1.0,
+      "n": 160,
+      "en": 1.0,
+      "hinglish": 1.0,
+      "hi": 1.0,
+      "tanglish": 1.0,
+      "ta": 1.0
+    },
+    {
+      "Scenario": "upi_refund",
+      "Type": "scam",
+      "Correct": 1.0,
+      "n": 186,
+      "en": 1.0,
+      "hinglish": 1.0,
+      "hi": 1.0,
+      "tanglish": 1.0,
+      "ta": 1.0
+    }
+  ],
+  "adversarial": [
+    {
+      "Attack": "none (clean scams)",
+      "no defence": 0.977,
+      "normaliser": 0.9819,
+      "adversarial training": 0.9589,
+      "normaliser + adv. training": 0.9655
+    },
+    {
+      "Attack": "leetspeak",
+      "no defence": 0.9113,
+      "normaliser": 0.9885,
+      "adversarial training": 1.0,
+      "normaliser + adv. training": 0.9934
+    },
+    {
+      "Attack": "homoglyphs",
+      "no defence": 0.8243,
+      "normaliser": 0.9819,
+      "adversarial training": 0.9901,
+      "normaliser + adv. training": 0.9655
+    },
+    {
+      "Attack": "spaced letters",
+      "no defence": 0.5205,
+      "normaliser": 0.9819,
+      "adversarial training": 0.9951,
+      "normaliser + adv. training": 0.9721
+    },
+    {
+      "Attack": "zero-width chars",
+      "no defence": 0.2923,
+      "normaliser": 0.9819,
+      "adversarial training": 0.9984,
+      "normaliser + adv. training": 0.9655
+    },
+    {
+      "Attack": "defanged links",
+      "no defence": 0.9655,
+      "normaliser": 0.9819,
+      "adversarial training": 0.9573,
+      "normaliser + adv. training": 0.9655
+    },
+    {
+      "Attack": "mixed (2 + defang)",
+      "no defence": 0.4236,
+      "normaliser": 0.9869,
+      "adversarial training": 1.0,
+      "normaliser + adv. training": 0.9787
+    }
+  ],
+  "adversarial_clean_f1": [
+    {
+      "Defence": "no defence",
+      "Clean_test_F1": 0.9416
+    },
+    {
+      "Defence": "normaliser",
+      "Clean_test_F1": 0.9397
+    },
+    {
+      "Defence": "adversarial training",
+      "Clean_test_F1": 0.9197
+    },
+    {
+      "Defence": "normaliser + adv. training",
+      "Clean_test_F1": 0.9417
+    }
+  ],
+  "fusion": [
+    {
+      "System": "text model only",
+      "F1": 0.9397,
+      "Precision": 0.9129,
+      "Recall": 0.9681,
+      "Brier": 0.0359
+    },
+    {
+      "System": "text + link evidence (noisy-OR fusion)",
+      "F1": 0.9392,
+      "Precision": 0.9119,
+      "Recall": 0.9681,
+      "Brier": 0.0363
+    },
+    {
+      "System": "text + link + red-flag rules (deployed)",
+      "F1": 0.9392,
+      "Precision": 0.9119,
+      "Recall": 0.9681,
+      "Brier": 0.0362
+    },
+    {
+      "System": "fusion, SUSPICIOUS counted as flagged",
+      "F1": 0.8841,
+      "Precision": 0.7951,
+      "Recall": 0.9954,
+      "Brier": NaN
+    }
+  ],
+  "fusion_linkswap": [
+    {
+      "Test": "genuine text + MALICIOUS link",
+      "System": "text model only",
+      "flagged_SCAM_%": 20.18,
+      "flagged_SCAM_or_SUSPICIOUS_%": 33.7,
+      "n": 1739
+    },
+    {
+      "Test": "genuine text + MALICIOUS link",
+      "System": "fusion (text + link)",
+      "flagged_SCAM_%": 83.67,
+      "flagged_SCAM_or_SUSPICIOUS_%": 100.0,
+      "n": 1739
+    },
+    {
+      "Test": "genuine text + LEGITIMATE link",
+      "System": "text model only",
+      "flagged_SCAM_%": 0.0,
+      "flagged_SCAM_or_SUSPICIOUS_%": 0.35,
+      "n": 1739
+    },
+    {
+      "Test": "genuine text + LEGITIMATE link",
+      "System": "fusion (text + link)",
+      "flagged_SCAM_%": 0.0,
+      "flagged_SCAM_or_SUSPICIOUS_%": 0.52,
+      "n": 1739
+    }
+  ]
+}

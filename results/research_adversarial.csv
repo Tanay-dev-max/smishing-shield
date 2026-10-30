@@ -1,0 +1,8 @@
+Attack,no defence,normaliser,adversarial training,normaliser + adv. training
+none (clean scams),0.977,0.9819,0.9589,0.9655
+leetspeak,0.9113,0.9885,1.0,0.9934
+homoglyphs,0.8243,0.9819,0.9901,0.9655
+spaced letters,0.5205,0.9819,0.9951,0.9721
+zero-width chars,0.2923,0.9819,0.9984,0.9655
+defanged links,0.9655,0.9819,0.9573,0.9655
+mixed (2 + defang),0.4236,0.9869,1.0,0.9787

@@ -1,0 +1,6 @@
+Language,F1_trained_on_English_only,F1_trained_on_all_languages,n_test
+en,0.9728,0.9525,1455
+hinglish,0.6017,0.9666,458
+hi,0.5447,0.8517,376
+tanglish,0.4909,0.9753,435
+ta,0.5267,0.9236,390

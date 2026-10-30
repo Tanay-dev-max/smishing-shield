@@ -1,0 +1,25 @@
+# core (training, experiments, app)
+pandas
+numpy
+scipy
+scikit-learn
+matplotlib
+tabulate
+lime
+shap
+streamlit
+pillow
+pytesseract
+opencv-python-headless
+qrcode
+joblib
+# API
+fastapi
+uvicorn
+python-multipart
+httpx
+pytest
+# optional (voice notes / transformers) - install only if you use them
+# faster-whisper
+# transformers
+# torch

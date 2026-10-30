@@ -1,0 +1,5 @@
+Model,F1,F1_CI95_low,F1_CI95_high,Brier
+Logistic Regression,0.9397,0.9284,0.9505,0.0359
+SVM (Linear),0.846,0.8283,0.8619,0.1004
+Random Forest,0.8342,0.8133,0.8533,0.0715
+Naive Bayes,0.7924,0.7739,0.8131,0.1079

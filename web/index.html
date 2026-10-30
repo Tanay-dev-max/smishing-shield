@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMiShing Shield</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 4 7v8c0 7.5 5 13 12 15 7-2 12-7.500 12-15V7z' fill='%23172036'/%3E%3Cpath d='m10.500 16 4 4 7-8' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Noto+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eceff3; --surface:#ffffff; --ink:#172036; --quiet:#5a6479; --line:#d6dce6; --wash:#f6f8fa;
+  --scam:#d4302b; --scam-wash:#fbe9e8; --warn:#c98a06; --warn-wash:#fbf1d9; --safe:#178a63; --safe-wash:#e1f3ec;
+  --unsure:#53607a; --unsure-wash:#e9edf4; --accent:#2f54d6;
+  --display:'Bricolage Grotesque','Noto Sans',system-ui,sans-serif;
+  --body:'Noto Sans','Noto Sans Devanagari','Noto Sans Tamil','Nirmala UI',system-ui,'Segoe UI',sans-serif;
+  --tone:var(--unsure); --tone-wash:var(--unsure-wash);
+}
+*{box-sizing:border-box;margin:0}
+html{color-scheme:light}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+
+/* header */
+header{background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:32px;height:68px}
+.brand{display:flex;align-items:center;gap:12px;font:800 22px/1 var(--display);letter-spacing:-.01em}
+.brand svg{width:30px;height:30px}
+nav{display:flex;gap:4px;height:100%}
+nav button{background:none;border:0;padding:0 16px;height:100%;cursor:pointer;font-weight:500;color:var(--quiet);border-bottom:3px solid transparent;margin-bottom:-1px}
+nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
+nav button:hover{color:var(--ink)}
+.spacer{flex:1}
+.modelchip{font-size:14px;color:var(--quiet);display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--safe)}
+.dot.off{background:var(--scam)}
+
+main{padding:36px 0 72px}
+.view[hidden]{display:none}
+
+/* detect layout */
+.grid{display:grid;grid-template-columns:minmax(340px,430px) 1fr;gap:40px;align-items:start}
+.input{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px;position:sticky;top:24px}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.015em;line-height:1.1}
+.input h1{font-size:28px;font-weight:800;margin-bottom:6px}
+.input .lede{color:var(--quiet);margin-bottom:20px}
+textarea{width:100%;min-height:170px;resize:vertical;border:1.5px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--wash);line-height:1.7;font-size:16px}
+textarea:focus{outline:none;border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px #2f54d633}
+.attach{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 16px}
+.tile{position:relative;display:flex;align-items:center;gap:10px;border:1.5px dashed #b4bdcc;border-radius:10px;padding:11px 12px;cursor:pointer;background:transparent;text-align:left;min-width:0}
+.tile:hover,.tile.over{border-color:var(--accent);background:#2f54d60d}
+.tile svg{flex:none;width:22px;height:22px;stroke:var(--quiet)}
+.tile b{display:block;font-weight:600;font-size:14px;line-height:1.2}
+.tile span{display:block;font-size:12.5px;color:var(--quiet);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.tile.has{border-style:solid;border-color:var(--ink);background:var(--wash)}
+.tile.has svg{stroke:var(--ink)}
+.tile .x{position:absolute;top:4px;right:6px;border:0;background:none;font-size:18px;line-height:1;color:var(--quiet);cursor:pointer;padding:2px 5px;display:none}
+.tile.has .x{display:block}
+.go{width:100%;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:15px;font-weight:600;font-size:16px;cursor:pointer}
+.go:hover{background:#26325a}
+.go:disabled{opacity:.55;cursor:wait}
+.samples{margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+.samples h2{font-size:15px;font-weight:600;color:var(--quiet);font-family:var(--body);letter-spacing:0;margin-bottom:8px}
+.samples button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 8px;cursor:pointer;color:var(--ink)}
+.samples button:hover{background:var(--wash)}
+.samples em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--quiet);min-width:74px}
+.samples span{font-size:14.5px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
+
+/* report */
+.report{background:var(--surface);border:1px solid var(--line);border-radius:14px;border-top:6px solid var(--tone);min-height:520px;overflow:hidden}
+.empty{padding:72px 48px;color:var(--quiet);max-width:560px}
+.empty h2{font-size:30px;color:var(--ink);margin-bottom:12px}
+.empty p+p{margin-top:10px}
+.ghost{margin-top:32px;border:1.5px dashed var(--line);border-radius:10px;padding:18px 20px;font-size:17px;line-height:1.9;color:#8a93a6}
+.ghost mark{background:linear-gradient(transparent 52%,#d4302b30 52%);color:inherit;padding:0 2px}
+.busy{padding:72px 48px}
+.busy h2{font-size:30px;margin-bottom:10px}
+.pulse{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--line),#eef1f5,var(--line));background-size:200% 100%;animation:sh 1.2s linear infinite;margin-top:14px;max-width:520px}
+.pulse:nth-child(3){width:72%}.pulse:nth-child(4){width:46%}
+@keyframes sh{to{background-position:-200% 0}}
+.sec{padding:30px 40px;border-top:1px solid var(--line)}
+.sec:first-child{border-top:0}
+.verdict h2{font-size:clamp(46px,7vw,76px);font-weight:800;color:var(--tone);line-height:.95}
+.verdict p.say{font-size:19px;margin-top:12px;max-width:620px}
+.meter{margin-top:8px;max-width:640px}
+.track{position:relative;height:16px;margin-top:30px}
+.zones{display:flex;height:100%;border-radius:8px;overflow:hidden}
+.z1{width:30%;background:var(--safe-wash)}.z2{width:20%;background:var(--warn-wash)}.z3{width:50%;background:var(--scam-wash)}
+.pin{position:absolute;top:-6px;bottom:-6px;width:4px;margin-left:-2px;border-radius:2px;background:var(--tone);left:0;transition:left 1s cubic-bezier(.2,.8,.2,1)}
+.pin b{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);font:700 15px/1 var(--body);color:var(--tone);white-space:nowrap}
+.pin.r b{left:auto;right:-2px;transform:none}.pin.l b{left:-2px;transform:none}
+.scale{display:flex;font-size:13px;color:var(--quiet);margin-top:8px}
+.scale span:nth-child(1){width:30%}.scale span:nth-child(2){width:20%}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:14px;color:var(--quiet)}
+.meta b{color:var(--ink);font-weight:600}
+.warn{margin:0;padding:14px 40px;background:var(--warn-wash);border-top:1px solid #ead9a6;font-size:15px}
+
+.sechead{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-bottom:16px}
+.sechead h3{font-size:22px;font-weight:800}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;margin-left:auto}
+.seg button{border:0;background:#fff;padding:6px 16px;font-weight:600;font-size:14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.specimen{background:var(--wash);border:1px solid var(--line);border-radius:10px;padding:22px 24px;font-size:19px;line-height:2.15;overflow-wrap:anywhere;white-space:pre-wrap}
+.hl{border-radius:3px;padding:2px 3px;margin:0 -1px;background-image:linear-gradient(transparent 38%,rgb(212 48 43/var(--a)) 38%);cursor:help}
+.hl.neg{background-image:linear-gradient(transparent 38%,rgb(23 138 99/var(--a)) 38%)}
+.fresh .hl{animation:ink .5s both;animation-delay:calc(var(--n)*70ms + 250ms)}
+@keyframes ink{from{background-size:0 100%;opacity:.3}to{background-size:100% 100%;opacity:1}}
+.hl{background-repeat:no-repeat;background-size:100% 100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px;font-size:14px;color:var(--quiet)}
+.legend i{display:inline-block;width:22px;height:10px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+.agree{margin-top:12px;font-size:15px}
+.agree b{font-weight:600}
+
+.sig{display:grid;grid-template-columns:minmax(160px,230px) 1fr;gap:6px 24px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.sig:first-of-type{border-top:0}
+.sig .nm{font-weight:600}
+.sig .nt{grid-column:2;font-size:14px;color:var(--quiet);margin-top:-2px}
+.bar2{position:relative;height:12px;background:var(--wash);border-radius:6px;border:1px solid var(--line);margin-right:56px}
+.bar2 i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--tone);width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.bar2 b{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);font-size:14px;font-weight:600;white-space:nowrap}
+.fuse{margin-top:14px;font-size:14.5px;color:var(--quiet)}
+
+.pill{display:inline-block;border-radius:20px;padding:2px 12px;font-size:13.5px;font-weight:600}
+.pill.High{background:var(--scam-wash);color:var(--scam)}.pill.Medium{background:var(--warn-wash);color:#8a5d00}.pill.Low{background:var(--safe-wash);color:var(--safe)}
+.url{font:500 15px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.why{margin:10px 0 0 20px;padding:0;font-size:15px}
+.why li{margin:3px 0}
+.urlblock+.urlblock{margin-top:18px}
+.quote{border-left:4px solid var(--line);padding:6px 16px;color:var(--quiet);font-size:15.5px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto}
+.sub{font-size:14px;color:var(--quiet);margin-top:8px}
+.err{padding:48px;max-width:620px}
+.err h2{font-size:26px;color:var(--scam);margin-bottom:8px}
+.err p{color:var(--quiet)}
+
+.flags{display:grid;grid-template-columns:1fr 1fr;gap:20px 32px}
+.flags h4{font:600 15px/1.3 var(--body);color:var(--quiet);margin-bottom:10px}
+.flags ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.flags li{position:relative;padding-left:34px;font-size:16px;line-height:1.45}
+.flags li::before{position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 var(--body);color:#fff}
+.flags .r li::before{content:"!";background:var(--scam)}
+.flags .g li::before{content:"\2713";background:var(--safe)}
+.flags .none{color:var(--quiet);font-size:15px;padding-left:0}
+.flags .none::before{display:none}
+.fb{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;background:var(--wash)}
+.fb p{font-weight:600;margin-right:8px}
+.fb button{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;font-weight:500;font-size:14.5px;cursor:pointer}
+.fb button:hover{border-color:var(--ink)}
+.fb .done{color:var(--safe);font-weight:600}
+.learn{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.learn .big{font:800 40px/1 var(--display)}
+.learn button{background:var(--ink);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:600;cursor:pointer}
+.learn button:disabled{opacity:.55;cursor:wait}
+/* research */
+.pagehead{max-width:760px;margin-bottom:30px}
+.pagehead h1{font-size:clamp(34px,5vw,50px);font-weight:800;margin-bottom:10px}
+.pagehead p{font-size:18px;color:var(--quiet)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:28px}
+.fact{padding:24px 26px;border-left:1px solid var(--line)}
+.fact:first-child{border-left:0}
+.fact h3{font-size:34px;font-weight:800}
+.fact h3 s{text-decoration:none;color:var(--quiet);font-weight:600;font-size:22px}
+.fact p{font-size:14.5px;color:var(--quiet);margin-top:6px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px 32px;margin-bottom:28px}
+.panel h2{font-size:24px;font-weight:800;margin-bottom:6px}
+.panel>p{color:var(--quiet);max-width:760px;margin-bottom:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:24px 28px;align-items:start}
+.figs figure{grid-column:1}
+.figs figure:nth-child(3){grid-column:2;grid-row:1 / span 3}
+figure img{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;display:block}
+figcaption{font-size:14.5px;color:var(--quiet);margin-top:8px}
+figcaption b{color:var(--ink);font-weight:600}
+.limits{background:var(--warn-wash);border-color:#ead9a6}
+.limits ul{margin:0 0 0 20px}.limits li{margin:6px 0}
+svg text{font-family:var(--body)}
+.skel{color:var(--quiet)}
+
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .input{position:static}
+  .two{grid-template-columns:1fr}
+  .flags{grid-template-columns:1fr}
+  .figs{grid-template-columns:1fr}.figs figure,.figs figure:nth-child(3){grid-column:1;grid-row:auto}
+  .sec{padding:26px 22px}.warn{padding:14px 22px}
+  .empty,.busy,.err{padding:44px 24px}
+  .fact{border-left:0;border-top:1px solid var(--line)}.fact:first-child{border-top:0}
+  .modelchip{display:none}
+  .bar{gap:4px 16px;height:auto;flex-wrap:wrap;padding:12px 0 0}
+  nav{order:3;width:100%;margin:0 -16px}
+  nav button{height:46px;padding:0 16px;white-space:nowrap}
+  .sig{grid-template-columns:1fr!important}.sig .nt{grid-column:1}
+  .sig .bar2{margin-bottom:2px}
+}
+@media (max-width:520px){
+  .scale span:nth-child(2){visibility:hidden}
+  .verdict p.say{font-size:17.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.500 5 13 12 15 7-2 12-7.500 12-15V7z" fill="#172036"/><path d="m10.500 16 4 4 7-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      SMiShing Shield
+    </div>
+    <nav role="tablist" aria-label="Pages">
+      <button role="tab" id="t-detect" aria-selected="true" aria-controls="v-detect">Check a message</button>
+      <button role="tab" id="t-research" aria-selected="false" aria-controls="v-research">How well it works</button>
+    </nav>
+    <div class="spacer"></div>
+    <div class="modelchip"><span class="dot off" id="dot"></span><span id="modelname">Connecting…</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ CHECK A MESSAGE ============ -->
+<section class="view" id="v-detect" role="tabpanel" aria-labelledby="t-detect">
+  <div class="grid">
+    <form class="input" id="form" autocomplete="off">
+      <h1>Check a message</h1>
+      <p class="lede">Paste the text, add a screenshot or a voice note, or do all three. You get one verdict.</p>
+      <textarea id="text" placeholder="Paste an SMS or WhatsApp message in English, Hindi, Tamil, Hinglish or Tanglish" aria-label="Message text"></textarea>
+      <div class="attach">
+        <div class="tile" id="tile-image" tabindex="0" role="button" aria-label="Add a screenshot">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.500"/><circle cx="9" cy="10" r="1.800"/><path d="m21 16-5-5-8 9"/></svg>
+          <div style="min-width:0"><b>Screenshot</b><span>Drop, paste or browse</span></div>
+          <button type="button" class="x" aria-label="Remove screenshot">×</button>
+          <input type="file" accept="image/*" hidden>
+        </div>
+        <div class="tile" id="tile-audio" tabindex="0" role="button" aria-label="Add a voice note">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+          <div style="min-width:0"><b>Voice note</b><span>Drop or browse</span></div>
+          <button type="button" class="x" aria-label="Remove voice note">×</button>
+          <input type="file" accept="audio/*,.ogg,.opus,.m4a,.mp3,.wav" hidden>
+        </div>
+      </div>
+      <button class="go" id="go" type="submit">Check message</button>
+      <div class="samples">
+        <h2>Or try an example</h2>
+        <div id="samples"></div>
+      </div>
+    </form>
+
+    <div class="report" id="report" aria-live="polite">
+      <div class="empty">
+        <h2>Nothing checked yet</h2>
+        <p>Add a message on the left. The report shows a verdict, the exact words that drove it, and the evidence behind it.</p>
+        <p>Two explanation methods, LIME and SHAP, mark the words. Links, QR codes, screenshots and voice notes are checked as well.</p>
+        <div class="ghost" aria-hidden="true">Your account will be <mark>blocked</mark> today. <mark>Update</mark> <mark>KYC</mark> now.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW WELL IT WORKS ============ -->
+<section class="view" id="v-research" role="tabpanel" aria-labelledby="t-research" hidden>
+  <div class="pagehead">
+    <h1>How well it works, and where it doesn't</h1>
+    <p>Every number comes from a held-out test the model never trained on. Whole message types were removed from training, so a random split cannot inflate the score.</p>
+  </div>
+  <div class="facts" id="facts"></div>
+  <div class="panel">
+    <h2>Four models, one test set</h2>
+    <p>Logistic Regression has the highest F1 for catching scams. The bars show the 95% range from 1,000 resamples, and every gap to the best model is statistically significant.</p>
+    <div id="cichart" class="skel">Loading…</div>
+  </div>
+  <div class="two">
+    <div class="panel">
+      <h2>By language</h2>
+      <p>All five are above 0.85 on message types the model never saw. Hindi script is the weakest. Non-English data is synthetic.</p>
+      <div id="langchart" class="skel">Loading…</div>
+    </div>
+    <div class="panel">
+      <h2>LIME against SHAP</h2>
+      <p>Both explainers were run on the same 40 messages. Deleting the words each one marks shows how faithful it is.</p>
+      <div id="xaitable" class="skel">Loading…</div>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>Real-world style check</h2>
+    <p>101 realistic messages written by hand, separately from the training data: genuine bank alerts, OTPs, government notices and personal chats, and the scams that copy them, in all five languages. Two of them are the real genuine messages that the earlier version flagged by mistake.</p>
+    <div id="challenge" class="skel">Loading…</div>
+  </div>
+  <div class="panel">
+    <h2>Learning from your corrections</h2>
+    <p>When a verdict is wrong, press "No" under it. Corrections are saved, and a retrain refits the model with them. The new model is only swapped in if it does not get worse on the real-world style check, so one bad correction cannot break it.</p>
+    <div class="learn"><div><div class="big" id="fbcount">–</div><div style="color:var(--quiet);font-size:14.5px">corrections saved</div></div>
+      <button type="button" id="retrain">Retrain with corrections</button><p id="retrainmsg" style="color:var(--quiet);font-size:15px;max-width:520px"></p></div>
+  </div>
+  <div class="panel">
+    <h2>Figures from the experiments</h2>
+    <div class="figs">
+      <figure><img src="/results/research_adversarial.png" alt="Scam recall under six evasion attacks" loading="lazy"><figcaption><b>Evasion.</b> Disguised words cut recall; the normaliser restores it.</figcaption></figure>
+      <figure><img src="/results/research_crosslingual.png" alt="English-only model against all-language model" loading="lazy"><figcaption><b>Languages.</b> An English-only model fails on Hinglish, Tanglish, Hindi and Tamil.</figcaption></figure>
+      <figure><img src="/results/research_leave_scenario_out.png" alt="Accuracy on message types left out of training" loading="lazy"><figcaption><b>Unseen types.</b> Each message type held out of training in turn.</figcaption></figure>
+      <figure><img src="/results/multimodal_ocr.png" alt="Screenshot reading under ten image degradations" loading="lazy"><figcaption><b>Screenshots.</b> Text reading under blur, compression and low resolution.</figcaption></figure>
+    </div>
+  </div>
+  <div class="panel limits">
+    <h2>Not yet proven</h2>
+    <ul>
+      <li>Only the English data is real. The Hindi, Tamil, Hinglish and Tanglish messages are written from templates.</li>
+      <li>The transformer models (XLM-R, MuRIL, mDistilBERT) are scripted but not trained yet.</li>
+      <li>Hindi and Tamil screenshot reading and voice notes are untested.</li>
+      <li>Scams that only talk ("read out the OTP", "Mom, new number, send money") are often missed when the model has never seen that type; red-flag rules cover only the clearest cases.</li>
+      <li>The real-world style check was written by us, and the data was redesigned after seeing its errors.</li>
+      <li>The model behind the demo is refit on all the data. Every score on this page comes from the held-out test, never from the demo model, except the deployed column of the real-world style check.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<script>
+"use strict";
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct = x => Math.round(x * 100) + '%';
+
+/* ---------- tabs ---------- */
+function show(which){
+  for (const id of ['detect', 'research']) {
+    $('#v-' + id).hidden = id !== which;
+    $('#t-' + id).setAttribute('aria-selected', id === which);
+  }
+  if (which === 'research') loadResearch();
+  history.replaceState(null, '', '#' + which);
+}
+$('#t-detect').onclick = () => show('detect');
+$('#t-research').onclick = () => show('research');
+
+/* ---------- model chip ---------- */
+fetch('/health').then(r => r.json()).then(h => {
+  $('#modelname').textContent = (h.models_available[0] || 'No model found').replace(' (best classical)', '');
+  $('#dot').classList.toggle('off', !h.models_available.length);
+}).catch(() => { $('#modelname').textContent = 'API not reachable'; });
+
+/* ---------- examples ---------- */
+const SAMPLES = [
+  ['English', 'Dear customer, your SBI account will be blocked today. Update KYC now: http://sbi-kyc-update.xyz/login'],
+  ['Hindi', 'आपका SBI खाता आज बंद हो जाएगा। अभी KYC अपडेट करें: http://sbi-kyc.xyz/login'],
+  ['Tamil', 'உங்கள் வங்கி கணக்கு முடக்கப்படும். உடனடியாக KYC புதுப்பிக்கவும்: http://bank-kyc.top/verify'],
+  ['Hinglish', 'Aapka electricity bill pending hai. Aaj raat 9:30 baje connection kat jayega. Abhi pay karein: http://bijli-pay.top'],
+  ['Link only', "Hi, I'll be 10 minutes late. Check the route here: http://paytm-reward.top/claim"],
+  ['Genuine', '123456 is your OTP for HDFC Bank login. Do not share it with anyone. Valid for 10 minutes.'],
+  ['Bank alert', 'Dear Customer, \u20b95,000.00 has been debited from your A/c XXXXX1234 on 31-Oct-26 via UPI. Ref No: 630512345678. If not done by you, block your card immediately by calling 1800-123-4567.'],
+  ['OTP call', 'Hello sir, I am calling from your bank head office. Your card is being upgraded. Please share the OTP you just received to complete the process.'],
+];
+$('#samples').innerHTML = SAMPLES.map((s, i) => `<button type="button" data-i="${i}"><em>${s[0]}</em><span>${esc(s[1])}</span></button>`).join('');
+$('#samples').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  $('#text').value = SAMPLES[b.dataset.i][1];
+  clearFile('image'); clearFile('audio');
+  $('#form').requestSubmit();
+};
+
+/* ---------- file tiles ---------- */
+const files = { image: null, audio: null };
+function setFile(kind, f){
+  if (!f) return;
+  files[kind] = f;
+  const t = $('#tile-' + kind);
+  t.classList.add('has');
+  $('span', t).textContent = f.name || 'pasted image';
+}
+function clearFile(kind){
+  files[kind] = null;
+  const t = $('#tile-' + kind);
+  t.classList.remove('has');
+  $('span', t).textContent = kind === 'image' ? 'Drop, paste or browse' : 'Drop or browse';
+  $('input', t).value = '';
+}
+for (const kind of ['image', 'audio']) {
+  const t = $('#tile-' + kind), inp = $('input', t);
+  t.addEventListener('click', e => { if (!e.target.closest('.x')) inp.click(); });
+  t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inp.click(); } });
+  inp.onchange = () => setFile(kind, inp.files[0]);
+  $('.x', t).onclick = e => { e.stopPropagation(); clearFile(kind); };
+  t.addEventListener('dragover', e => { e.preventDefault(); t.classList.add('over'); });
+  t.addEventListener('dragleave', () => t.classList.remove('over'));
+  t.addEventListener('drop', e => { e.preventDefault(); t.classList.remove('over'); setFile(kind, e.dataTransfer.files[0]); });
+}
+document.addEventListener('paste', e => {
+  for (const it of e.clipboardData?.items || []) {
+    if (it.type.startsWith('image/')) { setFile('image', it.getAsFile()); e.preventDefault(); return; }
+  }
+});
+
+/* ---------- verdicts ---------- */
+const VERDICT = {
+  SCAM:       { word: 'Scam',       tone: '--scam',   say: "This is very likely a scam. Don't tap the link, reply, or share any code." },
+  SUSPICIOUS: { word: 'Suspicious', tone: '--warn',   say: 'Some signs of a scam. Confirm with the sender through an official app or phone number before acting.' },
+  SAFE:       { word: 'Looks safe', tone: '--safe',   say: 'Low risk: this reads like a normal message. Still, never share a code or PIN with anyone who asks.' },
+  UNCERTAIN:  { word: "Can't tell", tone: '--unsure', say: 'The screenshot or voice note was too unclear to read, and nothing else looked wrong. Try a sharper copy.' },
+};
+const TONE_WASH = { '--scam': '--scam-wash', '--warn': '--warn-wash', '--safe': '--safe-wash', '--unsure': '--unsure-wash' };
+
+/* ---------- run ---------- */
+let current = null;
+$('#form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const text = $('#text').value.trim();
+  if (!text && !files.image && !files.audio) {
+    $('#text').focus();
+    return render('<div class="err"><h2>Nothing to check</h2><p>Paste a message, or add a screenshot or voice note, then press Check message.</p></div>', '--unsure');
+  }
+  const btn = $('#go'); btn.disabled = true; btn.textContent = 'Checking…';
+  render(`<div class="busy"><h2>Reading the message</h2><p style="color:var(--quiet)">Running the model${files.image ? ', reading the screenshot' : ''}${files.audio ? ', transcribing the voice note' : ''} and checking links.</p><div class="pulse"></div><div class="pulse"></div><div class="pulse"></div></div>`, '--unsure');
+  if (matchMedia('(max-width:900px)').matches) $('#report').scrollIntoView({ behavior: 'smooth' });
+  try {
+    const fd = new FormData();
+    if (text) fd.append('text', text);
+    if (files.image) fd.append('image', files.image);
+    if (files.audio) fd.append('audio', files.audio);
+    const t0 = performance.now();
+    const res = await fetch('/analyze/multimodal', { method: 'POST', body: fd });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || ('Server error ' + res.status));
+    const subject = text || data.ocr?.text || data.transcript?.text || '';
+    let ex = { lime: null, shap: null };
+    if (subject.trim()) {
+      const post = m => fetch('/explain', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: subject.slice(0, 2000), method: m }) }).then(r => r.ok ? r.json() : null).catch(() => null);
+      const [l, s] = await Promise.all([post('lime'), post('shap')]);
+      ex = { lime: l, shap: s };
+    }
+    current = { data, subject, ex, method: 'lime', secs: (performance.now() - t0) / 1000 };
+    renderResult();
+  } catch (err) {
+    render(`<div class="err"><h2>Could not check this message</h2><p>${esc(err.message)}</p></div>`, '--scam');
+  } finally {
+    btn.disabled = false; btn.textContent = 'Check message';
+  }
+});
+
+function render(html, tone){
+  const r = $('#report');
+  r.style.setProperty('--tone', `var(${tone})`);
+  r.innerHTML = html;
+}
+
+/* ---------- result ---------- */
+function weightsOf(method){
+  const m = new Map();
+  for (const w of current.ex[method]?.words || []) {
+    const k = w.word.toLowerCase();
+    if (!m.has(k) || Math.abs(w.weight) > Math.abs(m.get(k))) m.set(k, w.weight);
+  }
+  return m;
+}
+function specimenHTML(method){
+  const wmap = weightsOf(method);
+  if (!wmap.size) return esc(current.subject);
+  const maxAbs = Math.max(...[...wmap.values()].map(Math.abs));
+  let n = 0;
+  return current.subject.split(/(\s+)/).map(tok => {
+    if (!tok.trim()) return esc(tok);
+    const subs = tok.toLowerCase().split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
+    let best = null;
+    for (const s of subs) if (wmap.has(s) && (best === null || Math.abs(wmap.get(s)) > Math.abs(best))) best = wmap.get(s);
+    if (best === null) return esc(tok);
+    const a = (0.22 + 0.5 * Math.abs(best) / maxAbs).toFixed(2);
+    return `<span class="hl ${best < 0 ? 'neg' : ''}" style="--a:${a};--n:${n++}" title="${best < 0 ? 'Pushes toward genuine' : 'Pushes toward scam'} (${best.toFixed(3)})">${esc(tok)}</span>`;
+  }).join('');
+}
+function agreementHTML(){
+  const top = m => (current.ex[m]?.words || []).slice().sort((a, b) => Math.abs(b.weight) - Math.abs(a.weight)).slice(0, 5).map(w => w.word.toLowerCase());
+  const a = top('lime'), b = new Set(top('shap'));
+  if (!a.length || !b.size) return '';
+  const both = a.filter(w => b.has(w));
+  return `<p class="agree">LIME and SHAP picked the same word${both.length === 1 ? '' : 's'} in <b>${both.length} of their top 5</b>${both.length ? ': ' + both.map(w => '<b>' + esc(w) + '</b>').join(', ') : ''}.</p>`;
+}
+function urlBlocks(rep){
+  return (rep.urls || []).map(u => {
+    const reasons = (rep.reasons || []).filter(r => r.startsWith(u + ': ')).map(r => r.slice(u.length + 2));
+    return `<div class="urlblock"><div class="url">${esc(u)}</div>${reasons.length ? '<ul class="why">' + reasons.map(r => `<li>${esc(r)}</li>`).join('') + '</ul>' : ''}</div>`;
+  }).join('');
+}
+function evidenceHTML(d){
+  return d.evidence.map(e => {
+    const note = e.weight < 0.995 ? `Counted at ${pct(e.weight)} strength because the ${/screenshot|image/i.test(e.signal) ? 'screenshot' : 'recording'} was hard to read.` : '';
+    return `<div class="sig"><div class="nm">${esc(e.signal.replace('(screenshot (OCR))', '(screenshot)').replace('(voice note (transcript))', '(voice note)'))}</div><div class="bar2"><i data-w="${Math.round(e.used * 100)}"></i><b>${pct(e.used)}</b></div>${note ? `<div class="nt">${esc(note)}</div>` : ''}</div>`;
+  }).join('');
+}
+
+function renderResult(){
+  const { data: d, subject, secs } = current;
+  const V = VERDICT[d.verdict] || VERDICT.UNCERTAIN;
+  const hasEx = current.ex.lime || current.ex.shap;
+  let html = `
+  <div class="sec verdict">
+    <h2>${V.word}</h2>
+    <p class="say">${V.say}</p>
+    <div class="meter">
+      <div class="track"><div class="zones"><div class="z1"></div><div class="z2"></div><div class="z3"></div></div><div class="pin ${d.risk_score > 0.88 ? 'r' : d.risk_score < 0.12 ? 'l' : ''}" id="pin"><b>${d.risk_score >= 0.995 ? 'Over 99%' : d.risk_score < 0.005 ? 'Under 1%' : pct(d.risk_score)} risk</b></div></div>
+      <div class="scale"><span>Safe</span><span>Suspicious</span><span>Scam</span></div>
+    </div>
+    <div class="meta"><span>Language <b>${esc(d.language_name)}</b></span><span>Model <b>${esc(d.model.replace(' (best classical)', ''))}</b></span><span>Checked in <b>${secs.toFixed(1)} s</b></span></div>
+  </div>`;
+  if (d.warnings?.length) html += d.warnings.map(w => `<div class="warn">${esc(w)}</div>`).join('');
+  const red = d.red_flags || [], green = d.green_flags || [];
+  html += `
+  <div class="sec"><div class="sechead"><h3>What to look at</h3></div>
+    <div class="flags">
+      <div class="r"><h4>Warning signs</h4><ul>${red.length ? red.map(f => `<li>${esc(f)}</li>`).join('') : '<li class="none">None found</li>'}</ul></div>
+      <div class="g"><h4>Reassuring signs</h4><ul>${green.length ? green.map(f => `<li>${esc(f)}</li>`).join('') : '<li class="none">None found</li>'}</ul></div>
+    </div></div>`;
+  if (subject.trim()) html += `
+  <div class="sec fresh" id="spec">
+    <div class="sechead"><h3>The words that drove it</h3>
+      ${hasEx ? `<div class="seg" role="group" aria-label="Explanation method"><button type="button" data-m="lime" aria-pressed="true">LIME</button><button type="button" data-m="shap" aria-pressed="false">SHAP</button></div>` : ''}</div>
+    <div class="specimen" id="specimen">${specimenHTML('lime')}</div>
+    ${hasEx ? `<div class="legend"><span><i style="background:#d4302b88"></i>raises scam risk</span><span><i style="background:#178a6388"></i>lowers it</span><span>Darker means a stronger push</span></div>${agreementHTML()}` : '<p class="sub">Explanations were not available for this text.</p>'}
+  </div>`;
+  html += `<div class="sec"><div class="sechead"><h3>Evidence</h3></div>${evidenceHTML(d)}
+    <p class="fuse">Combined into one score: if any single source is strongly convinced, the risk is high; weaker sources add up.</p></div>`;
+  if (d.link_analysis?.urls?.length) html += `
+  <div class="sec"><div class="sechead"><h3>Links</h3><span class="pill ${esc(d.link_analysis.level)}">${esc(d.link_analysis.level)} risk</span></div>${urlBlocks(d.link_analysis)}</div>`;
+  if (d.qr?.found) html += `
+  <div class="sec"><div class="sechead"><h3>QR code</h3></div>${(d.qr.findings || []).map(f => `<p style="margin:4px 0">${esc(f)}</p>`).join('')}</div>`;
+  if (d.ocr) html += `
+  <div class="sec"><div class="sechead"><h3>Text read from the screenshot</h3></div><div class="quote">${esc(d.ocr.text || '(no text found)')}</div><p class="sub">Reading confidence ${pct(d.ocr.confidence)}${d.ocr.languages ? ' · ' + esc([].concat(d.ocr.languages).join(', ')) : ''}</p></div>`;
+  if (d.transcript) html += `
+  <div class="sec"><div class="sechead"><h3>Text heard in the voice note</h3></div><div class="quote">${esc(d.transcript.text || '(nothing heard)')}</div></div>`;
+
+  html += `<div class="sec fb" id="fb"><p>Was this verdict right?</p>
+    <button type="button" data-l="ok">Yes</button>
+    <button type="button" data-l="scam">No, it's a scam</button>
+    <button type="button" data-l="safe">No, it's genuine</button></div>`;
+  const tone = V.tone;
+  render(html, tone);
+  $('#fb').onclick = async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const fb = $('#fb');
+    if (b.dataset.l === 'ok') { fb.innerHTML = '<p class="done">Thanks for confirming.</p>'; return; }
+    try {
+      const r = await fetch('/feedback', { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ text: subject || '(no text)', label: b.dataset.l, verdict_shown: d.verdict }) });
+      const j = await r.json();
+      fb.innerHTML = r.ok ? `<p class="done">Saved as ${b.dataset.l === 'scam' ? 'a scam' : 'genuine'}. ${j.feedback_total} correction${j.feedback_total === 1 ? ' is' : 's are'} waiting for the next retrain, which you can run on the How well it works page.</p>`
+                          : `<p>Could not save the correction: ${esc(j.detail || r.status)}</p>`;
+    } catch (err) { fb.innerHTML = `<p>Could not save the correction: ${esc(err.message)}</p>`; }
+  };
+  const r = $('#report');
+  r.style.setProperty('--tone-wash', `var(${TONE_WASH[tone]})`);
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const pin = $('#pin'); if (pin) pin.style.left = Math.max(1, Math.min(99, d.risk_score * 100)) + '%';
+    document.querySelectorAll('.bar2 i').forEach(i => { i.style.width = i.dataset.w + '%'; });
+  }));
+  const seg = $('.seg', r);
+  if (seg) seg.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    current.method = b.dataset.m;
+    seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    $('#spec').classList.add('fresh');
+    $('#specimen').innerHTML = specimenHTML(current.method);
+    const sp = $('#spec'); sp.classList.remove('fresh'); void sp.offsetWidth; sp.classList.add('fresh');
+  };
+}
+
+/* ---------- research page ---------- */
+let researchLoaded = false;
+const csv = t => { const [h, ...rows] = t.trim().split(/\r?\n/).map(l => l.split(',')); return rows.map(r => Object.fromEntries(h.map((k, i) => [k, r[i]]))); };
+async function loadResearch(){
+  if (researchLoaded) return; researchLoaded = true;
+  try {
+    const [ci, bl, xai, ch] = await Promise.all([
+      fetch('/results/research_bootstrap_ci.csv').then(r => r.text()).then(csv),
+      fetch('/results/metrics_by_language.csv').then(r => r.text()).then(csv),
+      fetch('/results/xai_summary.json').then(r => r.json()),
+      fetch('/results/challenge_summary.csv').then(r => r.ok ? r.text() : '').then(t => t ? csv(t) : []),
+    ]);
+    if (ch.length) {
+      const by = Object.fromEntries(ch.map(r => [r.tag, r])), P = v => (Math.round(v * 1000) / 10) + '%';
+      const cols = [['v2_deployed', 'Earlier version'], ['heldout_model', 'This model, held-out training'], ['deployed', 'This model, deployed']].filter(c => by[c[0]]);
+      const rowsC = [['Overall accuracy', 'accuracy'], ['Scams caught', 'scams_caught'], ['Genuine messages not flagged', 'genuine_passed'], ['Accuracy outside English', 'accuracy_non_english']];
+      $('#challenge').innerHTML = `<table style="border-collapse:collapse;width:100%;font-size:15.5px">
+        <tr style="text-align:left;color:var(--quiet);font-size:14px"><th style="padding:6px 0;font-weight:500"></th>${cols.map(c => `<th style="font-weight:600;padding-right:12px">${c[1]}</th>`).join('')}</tr>
+        ${rowsC.map(r => `<tr style="border-top:1px solid var(--line)"><td style="padding:10px 12px 10px 0">${r[0]}</td>${cols.map((c, i) => `<td>${i === cols.length - 1 ? '<b>' : ''}${P(+by[c[0]][r[1]])}${i === cols.length - 1 ? '</b>' : ''}</td>`).join('')}</tr>`).join('')}</table>
+        <p style="font-size:14.5px;color:var(--quiet);margin-top:12px"><b style="color:var(--ink)">Read this carefully:</b> we wrote these messages ourselves, and the training data was redesigned after we saw which of them the earlier version got wrong. The scores show the fixes worked; they are not field accuracy.</p>`;
+    }
+    loadLearning();
+    const best = ci.slice().sort((a, b) => b.F1 - a.F1)[0];
+    $('#facts').innerHTML = `
+      <div class="fact"><h3>${(+best.F1).toFixed(3)}</h3><p>F1 for the best model on 3,114 held-out messages, 95% range ${(+best.F1_CI95_low).toFixed(3)} to ${(+best.F1_CI95_high).toFixed(3)}. A random split would show 0.993, which is why it is not used.</p></div>
+      <div class="fact"><h3>29% <s>to</s> 98%</h3><p>Scam recall when invisible characters are hidden inside words, without and with the text normaliser.</p></div>
+      <div class="fact"><h3>20% <s>to</s> 84%</h3><p>Harmless-looking text carrying a malicious link: flagged as scam by text alone, and with link checks added.</p></div>
+      <div class="fact"><h3>5 <s>languages</s></h3><p>English, Hindi, Tamil, Hinglish and Tanglish, across 13,611 messages and 45 message types, 11 of them never seen in training.</p></div>`;
+
+    // dot-and-whisker chart of F1 with 95% CI
+    const rows = ci.slice().sort((a, b) => b.F1 - a.F1), W = 760, rowH = 52, left = 190, x0 = 0.75, x1 = 0.97;
+    const X = v => left + (v - x0) / (x1 - x0) * (W - left - 30);
+    let svg = `<svg viewBox="0 0 ${W} ${rows.length * rowH + 44}" width="100%" role="img" aria-label="F1 score with 95% confidence interval for four models">`;
+    for (let v = 0.75; v <= 0.9701; v += 0.05) svg += `<line x1="${X(v)}" x2="${X(v)}" y1="6" y2="${rows.length * rowH + 4}" stroke="#d6dce6"/><text x="${X(v)}" y="${rows.length * rowH + 28}" font-size="13" fill="#5a6479" text-anchor="middle">${v.toFixed(2)}</text>`;
+    rows.forEach((r, i) => {
+      const y = 30 + i * rowH, top = i === 0;
+      svg += `<text x="0" y="${y + 5}" font-size="15" font-weight="${top ? 700 : 500}" fill="#172036">${esc(r.Model)}</text>
+        <line x1="${X(+r.F1_CI95_low)}" x2="${X(+r.F1_CI95_high)}" y1="${y}" y2="${y}" stroke="${top ? '#172036' : '#8a93a6'}" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="${X(+r.F1)}" cy="${y}" r="7" fill="${top ? '#172036' : '#fff'}" stroke="${top ? '#172036' : '#5a6479'}" stroke-width="2.500"/>
+        <text x="${X(+r.F1_CI95_high) + 12}" y="${y + 5}" font-size="14" fill="#5a6479">${(+r.F1).toFixed(3)}</text>`;
+    });
+    $('#cichart').innerHTML = svg + '</svg><p style="font-size:14px;color:var(--quiet);margin-top:6px">F1 combines how many scams are caught with how few genuine messages are flagged. The transformer models will be added here once they are trained.</p>';
+
+    // by language
+    const names = { en: 'English', hinglish: 'Hinglish', tanglish: 'Tanglish', hi: 'Hindi', ta: 'Tamil' };
+    const lr = bl.filter(r => r.Model === 'Logistic Regression').sort((a, b) => b.F1 - a.F1);
+    $('#langchart').innerHTML = lr.map(r => {
+      const weak = +r.F1 < 0.85;
+      return `<div class="sig" style="grid-template-columns:100px 1fr"><div class="nm">${names[r.lang] || r.lang}</div><div class="bar2" style="--tone:${weak ? 'var(--scam)' : 'var(--ink)'}"><i style="width:${Math.round(r.F1 * 100)}%"></i><b>${(+r.F1).toFixed(3)}</b></div></div>`;
+    }).join('');
+
+    // xai table
+    $('#xaitable').innerHTML = `<table style="border-collapse:collapse;width:100%;font-size:15.5px">
+      <tr style="text-align:left;color:var(--quiet);font-size:14px"><th style="padding:6px 0;font-weight:500"></th><th style="font-weight:600">LIME</th><th style="font-weight:600">SHAP</th></tr>
+      ${[['Time per message', (+xai.lime_mean_time_s).toFixed(3) + ' s', (+xai.shap_mean_time_s).toFixed(3) + ' s'], ['Probability drop, top 3 words deleted', (+xai.lime_mean_prob_drop_top3).toFixed(3), (+xai.shap_mean_prob_drop_top3).toFixed(3)]].map(r => `<tr style="border-top:1px solid var(--line)"><td style="padding:10px 12px 10px 0">${r[0]}</td><td><b>${r[1]}</b></td><td><b>${r[2]}</b></td></tr>`).join('')}
+      <tr style="border-top:1px solid var(--line)"><td style="padding:10px 12px 10px 0">Top-5 word overlap</td><td colspan="2"><b>${(+xai.mean_top5_agreement_jaccard).toFixed(3)}</b></td></tr></table>
+      <p style="font-size:14px;color:var(--quiet);margin-top:12px">A bigger drop means the marked words really drive the verdict. Here LIME is more faithful and SHAP is slightly faster.</p>`;
+  } catch (err) {
+    researchLoaded = false;
+    $('#facts').innerHTML = '<div class="fact"><p>Could not load the result files. Check that the results folder is next to api.py.</p></div>';
+  }
+}
+async function loadLearning(){
+  try {
+    const j = await fetch('/feedback/stats').then(r => r.json());
+    $('#fbcount').textContent = j.feedback_total;
+    if (j.last_retrain) $('#retrainmsg').textContent = retrainText(j.last_retrain);
+  } catch (e) { /* the page still works without it */ }
+}
+function retrainText(r){
+  const P = v => (Math.round(v * 1000) / 10) + '%';
+  return `Last retrain used ${r.feedback_used} correction${r.feedback_used == 1 ? '' : 's'}: real-world check ${P(+r.challenge_acc_before)} before, ${P(+r.challenge_acc_after)} after. ` +
+         (String(r.accepted) === 'true' || r.accepted === true ? 'The new model is now live.' : 'It scored worse, so the old model was kept.');
+}
+$('#retrain').onclick = async () => {
+  const b = $('#retrain'); b.disabled = true; b.textContent = 'Retraining…';
+  $('#retrainmsg').textContent = 'Refitting on about 13,000 messages and checking the result. This takes a few seconds.';
+  try {
+    const r = await fetch('/retrain', { method: 'POST' }); const j = await r.json();
+    $('#retrainmsg').textContent = r.ok ? retrainText(j) : ('Retrain failed: ' + (j.detail || r.status));
+  } catch (e) { $('#retrainmsg').textContent = 'Retrain failed: ' + e.message; }
+  b.disabled = false; b.textContent = 'Retrain with corrections';
+};
+if (location.hash === '#research') show('research');
+</script>
+</body>
+</html>

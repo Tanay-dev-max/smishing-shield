@@ -1,0 +1,25 @@
+QR type,Condition,decoded_%,mean_risk,n
+phishing link,clean,100.0,0.85,20
+phishing link,jpeg_q30,100.0,0.85,20
+phishing link,blur,100.0,0.85,20
+phishing link,low_res,100.0,0.85,20
+phishing link,low_res_x4,50.0,0.85,20
+phishing link,rotated,100.0,0.85,20
+legitimate link,clean,100.0,0.35,20
+legitimate link,jpeg_q30,100.0,0.35,20
+legitimate link,blur,100.0,0.35,20
+legitimate link,low_res,100.0,0.35,20
+legitimate link,low_res_x4,35.0,0.35,20
+legitimate link,rotated,100.0,0.35,20
+UPI pay-request (with amount),clean,100.0,0.8,20
+UPI pay-request (with amount),jpeg_q30,85.0,0.8,20
+UPI pay-request (with amount),blur,100.0,0.8,20
+UPI pay-request (with amount),low_res,85.0,0.8,20
+UPI pay-request (with amount),low_res_x4,0.0,,20
+UPI pay-request (with amount),rotated,100.0,0.8,20
+UPI plain (no amount),clean,100.0,0.45,20
+UPI plain (no amount),jpeg_q30,100.0,0.45,20
+UPI plain (no amount),blur,100.0,0.45,20
+UPI plain (no amount),low_res,100.0,0.45,20
+UPI plain (no amount),low_res_x4,0.0,,20
+UPI plain (no amount),rotated,100.0,0.45,20

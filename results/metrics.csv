@@ -1,0 +1,5 @@
+Model,Family,Accuracy,Precision,Recall,F1,India_Scam_Recall,Train_Time_s
+Naive Bayes,Classical,0.8744,0.7378,0.8597,0.7941,1.0,9.8602
+Logistic Regression,Classical,0.9663,0.9251,0.9578,0.9412,1.0,7.5543
+SVM (Linear),Classical,0.904,0.7483,0.9932,0.8535,1.0,5.9365
+Random Forest,Classical,0.9017,0.9372,0.6978,0.8,0.75,7.2982

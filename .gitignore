@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+venv/
+models/
+distilbert.zip
+.DS_Store
+data/spam.csv
+data/train.csv
+data/test.csv
+.pytest_cache/
+transformers.zip
+out_*/
+data/feedback.csv
+results/retrain_log.csv
+models/deployed_model.previous.joblib

@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "SMiShing Shield",
+  "version": "2.0",
+  "description": "Check a suspicious SMS / WhatsApp message with the SMiShing Shield API (select text, right-click, Check).",
+  "permissions": ["contextMenus", "notifications", "storage"],
+  "host_permissions": ["http://localhost:8000/*", "http://127.0.0.1:8000/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "SMiShing Shield" }
+}

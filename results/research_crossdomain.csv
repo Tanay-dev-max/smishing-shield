@@ -1,0 +1,8 @@
+Train on,Test on,n_test,F1,Scam_recall,Safe_recall
+"UCI (English, real)",UCI held-out (in-domain),1042,0.9701,0.963,0.9967
+"UCI (English, real)",India-style English samples (78),78,0.7273,0.8,0.5789
+"UCI (English, real)",Multilingual test (5 languages),2064,0.3794,0.4553,0.4744
+Multilingual synthetic,Multilingual held-out scenarios (in-domain),2064,0.9083,1.0,0.8876
+Multilingual synthetic,UCI held-out (real English SMS),1042,0.1775,0.5259,0.3451
+UCI + India + multilingual (deployed),UCI held-out,1042,0.9697,0.9481,0.9989
+UCI + India + multilingual (deployed),Multilingual held-out scenarios,2064,0.9342,0.9715,0.9397

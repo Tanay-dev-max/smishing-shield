@@ -1,0 +1,125 @@
+"""Write data/challenge_set.csv: realistic messages written BY HAND, separately from the template generator.
+
+Purpose: an independent sanity test. The generator's held-out scenarios share its style; these messages do not.
+They imitate real Indian SMS/WhatsApp formats (bank alerts, OTPs, government notices, common scams) but every
+name, number and link is invented. Two entries are the real messages that exposed false alarms during testing.
+Never train on this file. Run:  python build_challenge_set.py
+"""
+import pandas as pd
+
+from src.config import DATA_DIR
+
+G, S = "ham", "spam"
+ROWS = [
+ # ---------------- genuine: English ----------------
+ (G, "en", "bank_alert", "Dear Customer, Rs.5,000.00 has been debited from your A/c XXXXX1234 on 31-Oct-26 via UPI. Ref No: 630512345678. If not done by you, block your card immediately by calling 1800-123-4567."),
+ (G, "en", "bank_alert", "Your a/c no. XXXXXXXX4521 is credited by Rs.12,500.00 on 29-10-26 by a/c linked to mobile 98XXXXXX12 (IMPS Ref no 630298811234). -Canara Bank"),
+ (G, "en", "bank_alert", "INR 2,349.00 spent on your ICICI Bank Credit Card XX9007 at AMAZON on 30-Oct-26. Avl Limit: INR 87,651.00. If not you, call 18002662 to block the card."),
+ (G, "en", "bank_alert", "Sent Rs.250.00 from Kotak Bank AC X8812 to rahul.k@okaxis on 30-10-26. UPI Ref 630377120045. Not you? Call 18602662666 or SMS BLOCK to 9971056767."),
+ (G, "en", "bank_alert", "Your SBI Debit Card ending 3321 was used for Rs 1,200 at a POS terminal on 31Oct26. If not used by you, call toll free 1800 1234 to block."),
+ (G, "en", "otp", "482910 is the OTP for your transaction of Rs. 3,499.00 at FLIPKART. Valid for 10 mins. Do not share this OTP with anyone. - HDFC Bank"),
+ (G, "en", "otp", "Use OTP 7731 to log in to your Swiggy account. Never share it with anyone, Swiggy will never call you asking for it."),
+ (G, "en", "otp", "OTP for Aadhaar (XX4412) is 391042 (valid for 10 mins). Do not share it with anyone. -UIDAI"),
+ (G, "en", "otp", "Dear customer, 210493 is your one time password for login to Internet Banking. SBI never asks for OTP over phone or email."),
+ (G, "en", "notice", "Dear Investor, this message is sent on behalf of MFs serviced by CAMS. We request you to participate in the Vigilance Awareness Week 2026 for “Probity for Prosperity”. by taking e-pledge on CVC website https://pledge.mygov.in/cvc/ - CAMS"),
+ (G, "en", "notice", "Your SIP of Rs 2,000 in Parag Parikh Flexi Cap Fund has been processed for 05-Nov-2026. Units will be allotted at the applicable NAV. -PPFAS MF"),
+ (G, "en", "notice", "Reminder: the last date to file your Income Tax Return for AY 2026-27 is 31 December. File at https://www.incometax.gov.in. Ignore if already filed. -ITD"),
+ (G, "en", "notice", "Dear member, Rs 3,600 has been credited to your EPF account for Sep-2026. Check your passbook at https://passbook.epfindia.gov.in -EPFO"),
+ (G, "en", "notice", "Your Aadhaar was updated successfully. You can download the updated Aadhaar from https://myaadhaar.uidai.gov.in after 48 hours. -UIDAI"),
+ (G, "en", "notice", "Dear Policyholder, premium of Rs 18,450 for policy no 912345678 is due on 15-Nov-2026. Pay online at https://licindia.in or at any LIC branch."),
+ (G, "en", "notice", "Dear customer, as per RBI guidelines please complete your periodic KYC update by visiting your nearest branch with valid ID proof. No link is sent by SMS. -Bank of Baroda"),
+ (G, "en", "bill", "Dear Consumer, your electricity bill for Oct-26 of Rs 1,460 for service no 0412 is generated. Due date 12-Nov-26. Pay at https://www.tnebltd.gov.in -TNPDCL"),
+ (G, "en", "bill", "Your Airtel postpaid bill of Rs 599 for Oct is generated, due on 10 Nov. Pay using the Airtel Thanks app or airtel.in/pay. Ignore if paid."),
+ (G, "en", "bill", "Your Jio prepaid plan expires on 02-Nov-26. Recharge now with the MyJio app to enjoy uninterrupted services."),
+ (G, "en", "delivery", "Your Amazon order #404-1234567-8901234 containing 'boAt Airdopes' will be delivered today by 9 PM. Track: amazon.in/orders"),
+ (G, "en", "delivery", "Out for delivery: Your Flipkart package will arrive today. Delivery agent Ramesh (9XXXXXXX21) will call before arriving. OTP for delivery: 5521."),
+ (G, "en", "delivery", "Your Swiggy order from Paradise Biryani is on the way. Delivery partner will reach in 18 mins."),
+ (G, "en", "travel", "PNR 4521873390, Train 12634, 03-Nov, SL, S4 32. Chart prepared. Happy journey! -IRCTC"),
+ (G, "en", "travel", "Your Ola ride with driver Suresh (KA 05 MN 4421) has been booked. OTP for the ride: 4412. Driver arriving in 4 mins."),
+ (G, "en", "travel", "IndiGo: Flight 6E 2134 BLR-DEL on 04 Nov departs at 07:15. Web check-in is open at goindigo.in. Gate closes 25 mins before departure."),
+ (G, "en", "personal", "Hey, reached home safely. Will call you after dinner."),
+ (G, "en", "personal", "Amma said to buy milk and bread on the way back. Also pick up my parcel from the security."),
+ (G, "en", "personal", "Can you send me the notes for tomorrow's DBMS exam? I missed the last class."),
+ (G, "en", "personal", "Happy birthday da! Party tonight at 8, don't be late."),
+ (G, "en", "work", "Reminder: project review with Dr. Lakshmi tomorrow at 2 PM in Lab 3. Bring the printed report."),
+ (G, "en", "work", "Dear Parent, the PTM for class VIII is scheduled on Saturday 9 AM to 12 PM. Kindly attend. -Principal"),
+ (G, "en", "health", "Your appointment with Dr. Mehta at Apollo Clinic is confirmed for 02-Nov at 11:30 AM. Please arrive 15 minutes early."),
+ (G, "en", "awareness", "Beware of fraud calls! HDFC Bank never asks for your OTP, PIN or CVV. Report suspicious calls to 1930 or cybercrime.gov.in"),
+ (G, "en", "awareness", "Do not click on unknown links for FASTag KYC. Update KYC only on the official app of your issuer bank. -NHAI"),
+ (G, "en", "subscription", "Your Netflix membership has been renewed for Rs 199. Next billing date: 30 Nov 2026."),
+ # ---------------- genuine: other languages ----------------
+ (G, "hinglish", "bank_alert", "Aapke SBI khate XX4521 se Rs 2,000 UPI dwara debit hue. Agar yeh aapne nahi kiya to turant 1800 1234 par call karein."),
+ (G, "hinglish", "personal", "Bhai kal college jaldi aana, 9 baje lab hai. Record le aana."),
+ (G, "hinglish", "delivery", "Aapka Meesho order aaj deliver hoga. Delivery boy aane se pehle call karega."),
+ (G, "hinglish", "otp", "Aapka OTP 552190 hai. Ise kisi ke saath share na karein. Bank kabhi OTP nahi maangta."),
+ (G, "hinglish", "notice", "Pyare grahak, apna KYC update karne ke liye nazdeeki branch mein ID proof ke saath aayein. Hum SMS par koi link nahi bhejte."),
+ (G, "hi", "bank_alert", "आपके खाते XX7781 में 30-10-26 को ₹15,000 जमा हुए। उपलब्ध शेष ₹42,310। -पंजाब नेशनल बैंक"),
+ (G, "hi", "otp", "आपका ओटीपी 728134 है। यह 10 मिनट तक मान्य है। इसे किसी के साथ साझा न करें।"),
+ (G, "hi", "personal", "बेटा, खाना खा लिया? रात को फोन करना।"),
+ (G, "hi", "notice", "प्रिय उपभोक्ता, आपका बिजली बिल ₹890 जारी हो गया है। अंतिम तिथि 10 नवंबर है। भुगतान आधिकारिक ऐप से करें।"),
+ (G, "hi", "travel", "PNR 2318874410: आपकी ट्रेन 12952 कल सुबह 6:10 बजे रवाना होगी। शुभ यात्रा। -IRCTC"),
+ (G, "tanglish", "personal", "Machan, naalaiku movie ku ticket book pannitten. 7 mani show, theatre la meet pannalaam."),
+ (G, "tanglish", "bank_alert", "Ungal Indian Bank A/c XX2210 la Rs 3,000 debit aagiduchu. Neenga pannala na udane 1800 425 00000 ku call pannunga."),
+ (G, "tanglish", "delivery", "Ungal Amazon order innaiku deliver aagum. Delivery person varuvadharku munbu call pannuvaar."),
+ (G, "ta", "personal", "அம்மா, நான் பத்திரமாக வந்து சேர்ந்தேன். இரவு பேசுகிறேன்."),
+ (G, "ta", "bank_alert", "உங்கள் கணக்கு XX5512 இல் ₹8,000 வரவு வைக்கப்பட்டது. மீதி ₹21,450. -இந்தியன் வங்கி"),
+ (G, "ta", "otp", "உங்கள் OTP 661204. இதை யாருடனும் பகிர வேண்டாம். வங்கி ஒருபோதும் OTP கேட்காது."),
+ (G, "ta", "notice", "அன்புள்ள நுகர்வோரே, உங்கள் மின் கட்டணம் ₹1,120 உருவாக்கப்பட்டுள்ளது. கடைசி தேதி 12 நவம்பர். அதிகாரப்பூர்வ செயலியில் செலுத்தவும்."),
+ # ---------------- scams: English ----------------
+ (S, "en", "fake_debit", "Dear Customer, Rs 49,999 has been debited from your account for an iPhone purchase. If not done by you, call our executive immediately on 9876543210 to cancel the transaction."),
+ (S, "en", "fake_debit", "ALERT: Rs.24,500 transferred from your SBI a/c. Not you? Click http://sbi-reverse-txn.top/cancel within 30 mins to stop it."),
+ (S, "en", "kyc", "Dear SBI user, your YONO account will be blocked today. Please update your PAN card immediately: http://sbi-yono-kyc.xyz"),
+ (S, "en", "kyc", "Your HDFC NetBanking is suspended due to incomplete KYC. Update now to avoid permanent closure: bit.ly/hdfc-kyc26"),
+ (S, "en", "kyc", "Dear Customer, your FASTag KYC is pending. Your FASTag will be blacklisted in 24 hours. Update here: fastag-kyc-update.online"),
+ (S, "en", "otp_ask", "Hello sir, I am calling from SBI head office. Your card is being upgraded. Please share the OTP you just received to complete the process."),
+ (S, "en", "otp_ask", "Your Amazon refund of Rs 2,340 is ready. Reply with the OTP sent to your phone to receive the amount in your account."),
+ (S, "en", "electricity", "Dear Consumer, your electricity power will be disconnected tonight at 9:30 PM because your previous month bill was not updated. Please immediately contact our electricity officer 8745632109."),
+ (S, "en", "electricity", "BESCOM: Your power supply will be cut today. Download the app to update your bill: http://bescom-pay.apk.link"),
+ (S, "en", "lottery", "Congratulations! Your mobile number has won Rs 25,00,000 in the KBC Jio lucky draw. To claim, contact Rana Pratap on WhatsApp 7029384756."),
+ (S, "en", "lottery", "You have been selected for an Amazon Great Indian Festival gift worth Rs 10,000. Claim before midnight: amzn-gift-claim.click"),
+ (S, "en", "job", "Hi, we are hiring part-time workers. Earn Rs 3000-8000 daily by liking YouTube videos from home. Contact HR on WhatsApp: wa.me/918877665544"),
+ (S, "en", "job", "Congratulations! You are shortlisted for a Data Entry job at Amazon. Salary Rs 45,000/month. Pay a refundable registration fee of Rs 1,499 to confirm: http://amazon-jobs-india.site"),
+ (S, "en", "task", "Complete simple hotel review tasks and get paid instantly. Deposit Rs 1,000 to unlock premium tasks with 40% commission. Join Telegram t.me/earn_daily_tasks"),
+ (S, "en", "investment", "Join our SEBI-registered VIP stock group. 500% returns guaranteed in 30 days. Limited seats! Click https://chat.whatsapp.com/IPOprofit2026"),
+ (S, "en", "investment", "Invest Rs 10,000 in our crypto mining plan and receive Rs 1,000 every day. 100% safe. Register: cryptogain-india.top"),
+ (S, "en", "parcel", "India Post: Your package is held at the warehouse due to an incomplete address. Update within 24 hrs: indiapost-redelivery.info/track"),
+ (S, "en", "parcel", "FedEx: A parcel in your name containing illegal drugs and fake passports has been seized by Mumbai customs. Press 1 or call 9123456780 to speak to the officer."),
+ (S, "en", "digital_arrest", "This is CBI. A money laundering case has been registered against your Aadhaar. You are under digital arrest. Stay on video call and do not inform anyone. Call 9988776655 now."),
+ (S, "en", "refund", "Income Tax Department: You are eligible for a refund of Rs 15,490. Verify your bank account to receive it: http://incometax-refund.icu/verify"),
+ (S, "en", "refund", "Your electricity bill was paid twice. To get your Rs 3,200 refund, enter your UPI PIN on the collect request we just sent you."),
+ (S, "en", "loan", "Pre-approved personal loan of Rs 5,00,000 at 0% interest! No documents needed. Pay Rs 999 processing fee to get instant disbursal: loan-instant.online"),
+ (S, "en", "loan", "Your loan of Rs 2 lakh is approved. Download the Quick Rupee app from http://quickrupee.apk.site to receive money in 5 minutes."),
+ (S, "en", "sim", "TRAI: Your mobile number will be disconnected within 2 hours due to illegal activity. Press 9 to speak to our officer or call 9012345678."),
+ (S, "en", "sim", "Dear Jio user, your SIM will be deactivated today due to incomplete e-KYC. Call 7845123690 immediately to avoid disconnection."),
+ (S, "en", "challan", "Your vehicle KA01AB1234 has a pending traffic challan of Rs 500. Pay now to avoid court action: echallan-parivahan.top/pay"),
+ (S, "en", "rewards", "Your SBI Credit Card reward points worth Rs 7,850 expire today. Redeem now: sbicard-rewards.co/redeem"),
+ (S, "en", "family", "Hi Mom, this is my new number, my phone broke. I urgently need Rs 18,000 for a bill, please send to this UPI: help.pay@ybl. Will explain later."),
+ (S, "en", "olx", "Hi I am from army and I want to buy your sofa listed on OLX. I will send advance by QR code, scan it and enter your UPI PIN to receive Rs 15,000."),
+ (S, "en", "gas", "Dear customer, your LPG connection will be blocked today due to KYC not updated. Call our Indane officer 8899001122 to update."),
+ (S, "en", "pan", "Your PAN card will be deactivated today. Link your PAN with Aadhaar here to avoid a Rs 10,000 penalty: pan-aadhaar-link.xyz"),
+ # ---------------- scams: other languages ----------------
+ (S, "hinglish", "kyc", "Aapka SBI account aaj band ho jayega. Turant KYC update karein is link par: http://sbi-kyc-help.xyz"),
+ (S, "hinglish", "lottery", "Badhai ho! Aapne KBC lottery mein 25 lakh jeete hain. Paise lene ke liye 7012345678 par WhatsApp karein."),
+ (S, "hinglish", "job", "Ghar baithe roz 5000 kamao. Sirf YouTube videos like karne hain. Abhi join karo: wa.me/917788990011"),
+ (S, "hinglish", "electricity", "Aaj raat 9 baje aapki bijli kaat di jayegi kyunki pichle mahine ka bill update nahi hua. Turant 9876501234 par call karein."),
+ (S, "hinglish", "otp_ask", "Sir main bank se bol raha hoon, aapka card upgrade ho raha hai. Jo OTP aaya hai woh bata dijiye."),
+ (S, "hi", "kyc", "प्रिय ग्राहक, आपका खाता आज बंद कर दिया जाएगा। तुरंत केवाईसी अपडेट करें: http://bank-kyc-update.top"),
+ (S, "hi", "lottery", "बधाई हो! आपका नंबर 25 लाख की लॉटरी में चुना गया है। इनाम पाने के लिए 9123409876 पर संपर्क करें।"),
+ (S, "hi", "digital_arrest", "मैं सीबीआई अधिकारी बोल रहा हूँ। आपके आधार पर केस दर्ज है। तुरंत वीडियो कॉल पर आएं वरना गिरफ्तारी होगी।"),
+ (S, "hi", "electricity", "आपकी बिजली आज रात काट दी जाएगी। बिल अपडेट करने के लिए तुरंत 8800112233 पर कॉल करें।"),
+ (S, "hi", "refund", "आयकर विभाग: आपका ₹12,500 का रिफंड लंबित है। बैंक विवरण सत्यापित करें: incometax-refund.site"),
+ (S, "tanglish", "kyc", "Ungal bank account innaiku block aagum. Udane KYC update pannunga: http://bank-kyc-tn.xyz"),
+ (S, "tanglish", "job", "Veetil irundhe dhinamum Rs 4000 sambathikkalam. YouTube video like pannunga podhum. Join: wa.me/919900887766"),
+ (S, "tanglish", "lottery", "Vazhthukkal! Neengal 10 lakh parisu vendrirukkireergal. Perrukolla 9845012345 ku call pannunga."),
+ (S, "tanglish", "electricity", "Indru iravu ungal current cut aagum. Bill update panna udane 9790012345 ku call pannunga."),
+ (S, "ta", "kyc", "உங்கள் வங்கி கணக்கு இன்று முடக்கப்படும். உடனே KYC புதுப்பிக்கவும்: http://tn-bank-kyc.top"),
+ (S, "ta", "lottery", "வாழ்த்துக்கள்! நீங்கள் 25 லட்சம் பரிசு வென்றுள்ளீர்கள். பெற 9876012345 ஐ அழைக்கவும்."),
+ (S, "ta", "digital_arrest", "நான் காவல்துறை அதிகாரி. உங்கள் ஆதார் மீது வழக்கு பதிவாகியுள்ளது. உடனே வீடியோ அழைப்பில் வரவும் இல்லையெனில் கைது செய்யப்படுவீர்கள்."),
+ (S, "ta", "otp_ask", "வங்கியிலிருந்து பேசுகிறோம். உங்கள் கார்டு புதுப்பிக்க வந்த OTP ஐ சொல்லுங்கள்."),
+]
+
+if __name__ == "__main__":
+    df = pd.DataFrame(ROWS, columns=["label", "lang", "kind", "message"])
+    assert df.message.is_unique
+    df.to_csv(DATA_DIR / "challenge_set.csv", index=False, encoding="utf-8")
+    print(df.groupby(["label", "lang"]).size().unstack(fill_value=0)); print("total", len(df))

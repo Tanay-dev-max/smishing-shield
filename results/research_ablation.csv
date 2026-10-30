@@ -1,0 +1,8 @@
+Variant,F1,Precision,Recall,F1_hi,F1_ta
+word 1-2gram only,0.8843,0.8022,0.9852,0.8515,0.8797
+char 2-5gram only,0.9423,0.9089,0.9783,0.9053,0.8554
+word + char (deployed),0.9397,0.9129,0.9681,0.8517,0.9236
+"word + char, no anti-evasion normaliser",0.9416,0.9027,0.984,0.9181,0.8688
+SHORTCUT CHECK: links & phone numbers removed (train + test),0.9012,0.8361,0.9772,0.8776,0.8323
+SHORTCUT CHECK: links removed from test only,0.9126,0.8706,0.959,0.8175,0.8797
+LEAKY: random split of the same data (not used),0.9927,0.9966,0.9888,1.0,1.0

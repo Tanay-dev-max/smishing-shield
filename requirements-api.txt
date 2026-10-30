@@ -1,0 +1,17 @@
+pandas
+numpy
+scipy
+scikit-learn
+matplotlib
+lime
+shap
+streamlit
+pillow
+pytesseract
+opencv-python-headless
+qrcode
+joblib
+fastapi
+uvicorn
+python-multipart
+# optional voice support:  faster-whisper
